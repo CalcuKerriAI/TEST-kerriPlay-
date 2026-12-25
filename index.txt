@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="https://cdn.imagetourls.com/uploads/tyImg/ursWuroy.jpg" fetchpriority="high">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>KerriPlay — играй вместе</title>
+<script>try{if(localStorage.getItem("kerri-sakura")==="1"&&localStorage.getItem("kerri-snow")!=="1")document.documentElement.classList.add("sakura-preload")}catch(e){}</script>
+<script>(function(){var standalone=!!(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);try{standalone=standalone||window.navigator.standalone===true}catch(e){}var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var safari=/Safari/.test(ua)&&!/(CriOS|FxiOS|EdgiOS|OPiOS)/.test(ua);document.documentElement.classList.add(ios&&safari&&!standalone?"kerri-browser-only":"kerri-standalone")})();</script>
+<style>
+:root{color-scheme:dark;--bg:#08090c;--panel:rgba(255,255,255,.065);--line:rgba(255,255,255,.12);--muted:#92949d;--white:#f5f5f7;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{ -webkit-user-select:none;user-select:none}html{margin:0;width:100%;height:var(--kerri-viewport-height,100dvh);min-height:var(--kerri-viewport-height,100dvh);background:#08090c}body{position:relative;margin:0;width:100%;height:var(--kerri-viewport-height,100dvh);min-height:var(--kerri-viewport-height,100dvh);overflow-x:hidden;overflow-y:auto;background:#08090c;color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Arial,sans-serif;-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
+body:before,body:after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:none;opacity:.075;animation:none}
+body:before{width:55vw;height:55vw;left:-18vw;top:3vh;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.22) 35%,transparent 70%)}
+body:after{width:60vw;height:60vw;right:-25vw;bottom:-12vh;background:radial-gradient(circle,#d9e0ef 0,rgba(210,220,240,.12) 34%,transparent 70%);animation-delay:-8s}body:not(.sakura):after{display:none}
+@keyframes drift{to{transform:translate(9vw,7vh) scale(1.18)}}
+button,input{font:inherit}button{color:inherit;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline-offset:3px}button:focus:not(:focus-visible){outline:none}input{-webkit-user-select:text;user-select:text}.app{position:relative;z-index:1;width:min(100%,520px);min-height:100svh;min-height:var(--kerri-viewport-height,100dvh);margin:auto;padding:calc(env(safe-area-inset-top) + 22px) 22px env(safe-area-inset-bottom);display:flex;flex-direction:column}.app:has(.game.show){padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(38px,9vh,76px);animation:panelIn 1.35s cubic-bezier(.22,1,.36,1) both}.brand{font-size:19px;font-weight:720;letter-spacing:-.7px}.brand span{color:#999}.version{font-size:11px;color:#777;letter-spacing:1.5px;text-transform:uppercase}
+.hero{text-align:center;margin-bottom:30px;animation:panelIn 1.35s cubic-bezier(.22,1,.36,1) both}.eyebrow{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:#92949d;margin-bottom:13px}.hero h1{font-size:clamp(36px,10vw,49px);letter-spacing:-2.7px;line-height:1.02;margin:0;font-weight:680}.hero p{margin:14px 0 0;color:#a1a3ab;font-size:14px;line-height:1.5}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:26px;padding:20px;box-shadow:0 24px 80px rgba(0,0,0,.24);animation:panelIn 1.35s cubic-bezier(.22,1,.36,1) both}@keyframes panelIn{from{opacity:0;transform:translateY(14px) scale(.985);filter:none}to{opacity:1;transform:translateY(0) scale(1);filter:none}}
+.actions{display:grid;gap:11px}.btn{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:17px 18px;min-height:56px;background:rgba(255,255,255,.075);backdrop-filter:none;-webkit-backdrop-filter:none;font-size:15px;font-weight:600;cursor:pointer;transform:translateZ(0);transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}.btn:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.18),transparent 68%);opacity:0;filter:blur(12px);transition:opacity .85s cubic-bezier(.22,1,.36,1)}.btn:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.105);box-shadow:0 8px 30px rgba(255,255,255,.045)}.btn:hover:before{opacity:1}.btn:active{transform:scale(.975);filter:blur(.15px);background:rgba(255,255,255,.16);transition-duration:.34s}.btn.primary{background:rgba(245,245,247,.94);color:#101115;border-color:rgba(255,255,255,.9);box-shadow:0 5px 24px rgba(255,255,255,.07)}.btn.primary:hover{background:#fff;box-shadow:0 8px 34px rgba(255,255,255,.13)}.btn:disabled{opacity:.55;cursor:wait;box-shadow:none;filter:none}#createBtn:disabled::after,#joinBtn:disabled::after{content:"";display:inline-block;width:11px;height:11px;margin-left:10px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.join{display:flex;max-height:0;opacity:0;visibility:hidden;overflow:hidden;pointer-events:none;transform:translateY(-12px) scale(.985);filter:blur(5px);margin-top:0;gap:8px;flex-direction:column;transition:max-height .9s cubic-bezier(.22,1,.36,1),opacity .65s ease,transform .9s cubic-bezier(.22,1,.36,1),filter .7s ease,margin-top .9s ease,visibility 0s linear .9s}.join.show{max-height:260px;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);filter:blur(0);margin-top:12px;transition:max-height .9s cubic-bezier(.22,1,.36,1),opacity .65s ease,transform .9s cubic-bezier(.22,1,.36,1),filter .7s ease,margin-top .9s ease,visibility 0s}.field{width:100%;min-width:0;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:16px;color:#fff;outline:none;font-size:16px;text-align:left;text-align-last:left;letter-spacing:1px;direction:ltr;white-space:nowrap;overflow-x:auto;text-overflow:clip}.field{transition:border-color .7s ease,background .7s ease,box-shadow .7s ease}.field:focus{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.055);box-shadow:0 0 0 4px rgba(255,255,255,.035)}.paste-btn{align-self:center;min-height:unset;padding:5px 14px;border:0;background:transparent;color:#fff;font-size:12px;font-weight:550;letter-spacing:.2px;opacity:.86;cursor:pointer;transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}.paste-btn:active{opacity:1;transform:scale(.96)}.hint{color:#777b86;font-size:12px;text-align:center;line-height:1.5;margin:16px 3px 0}
+.game[hidden]{display:none!important}.game{display:none;opacity:0;transform:translateY(18px) scale(.985);filter:none;transition:opacity .3s ease,transform .38s cubic-bezier(.2,.8,.2,1)}.game.show{display:block;opacity:1;transform:translateY(0) scale(1);filter:blur(0)}.game.leaving{opacity:0;transform:translateY(20px) scale(.975);filter:blur(8px);pointer-events:none}.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.waiting-room{position:relative;display:none;min-height:330px;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 4px;gap:15px}.waiting-room.show{display:flex}.waiting-label{font-size:11px;letter-spacing:2.2px;color:#92949d;text-transform:uppercase}.waiting-code{font-size:clamp(42px,13vw,64px);font-weight:800;letter-spacing:7px;line-height:1.05;color:#fff}.waiting-copy{border:0;background:transparent;color:#fff;font-size:13px;font-weight:650;padding:7px 16px;cursor:pointer}.waiting-message{font-size:14px;color:#b9bbc3;margin-top:12px}.waiting-exit{position:absolute;right:2px;top:2px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.07);color:#fff;padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer}.game-content.hidden{display:none}.room{font-size:12px;color:#9b9da6}.room strong{color:#fff;letter-spacing:1.5px}.copy{border:0;background:transparent;color:#c5c6cc;font-size:12px;padding:8px}
+.status{text-align:center;margin:15px 0 20px;font-size:15px;color:#d9dae0}.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.player{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:15px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}.player.active{border-color:rgba(255,255,255,.52);background:rgba(255,255,255,.105)}.player small{font-size:11px;color:#8f929c}.symbol{font-size:21px;font-weight:650}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:390px;margin:0 auto}.cell{aspect-ratio:1;border:1px solid rgba(255,255,255,.12);border-radius:19px;background:rgba(255,255,255,.055);backdrop-filter:none;-webkit-backdrop-filter:none;font-size:clamp(44px,14vw,68px);font-weight:500;display:grid;place-items:center;cursor:pointer;transform:translateZ(0);transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}.cell:disabled{cursor:default}.cell:not(:disabled):hover{background:rgba(255,255,255,.095);border-color:rgba(255,255,255,.25);box-shadow:0 8px 25px rgba(255,255,255,.035)}.cell:not(:disabled):active{transform:scale(.965);filter:blur(.15px);transition-duration:.34s}.cell.x{color:#f4f4f6}.cell.o{color:#aeb3c0}.cell.win{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.5)}
+.cell.marked{animation:markAppear .34s cubic-bezier(.16,1,.3,1) both}
+@keyframes markAppear{0%{opacity:0;transform:scale(.62);filter:blur(5px)}72%{opacity:1;transform:scale(1.09);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+.board{position:relative}
+.win-strike{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.win-strike line{stroke:#fff;stroke-width:7;stroke-linecap:round;filter:none;stroke-dasharray:1;stroke-dashoffset:1;animation:drawWinLine 1.25s ease-out forwards}
+@keyframes drawWinLine{to{stroke-dashoffset:0}}
+.game .panel,.player,.status,.game-actions{transition:opacity .42s ease,transform .55s cubic-bezier(.22,1,.36,1),background .45s ease,border-color .45s ease}
+.btn,.cell{transition-duration:.22s}
+
+.game-actions{position:relative;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.game-actions button{position:relative;z-index:4;touch-action:manipulation;pointer-events:auto}.btn.subtle{min-height:48px;padding:12px;font-size:13px}.footer{margin-top:auto;padding-top:35px;text-align:center;color:#656873;font-size:11px;letter-spacing:.5px}
+.toast{position:fixed;z-index:5;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translate(-50%,20px) scale(.96);opacity:0;pointer-events:none;background:rgba(245,245,247,.92);backdrop-filter:none;-webkit-backdrop-filter:none;color:#15161a;padding:12px 17px;border-radius:100px;font-size:13px;font-weight:600;transition:transform .25s ease,opacity .25s ease,filter .25s ease;filter:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}
+@media(min-height:850px){.hero{margin-bottom:38px}.panel{padding:24px}}
+
+
+/* KerriPlay monochrome refresh */
+.settings-trigger{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.055);display:grid;place-items:center;color:#e9e9ed;cursor:pointer;transition:background .5s ease,transform .65s cubic-bezier(.2,.8,.2,1),border-color .5s ease}
+.settings-trigger:active{transform:rotate(24deg) scale(.92)}
+.settings-trigger svg{width:19px;height:19px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.settings-trigger:hover svg{transform:rotate(35deg)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.kinetic-stage{height:104px;min-width:0;width:100%;display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;padding:0 12px}.kinetic-line{max-width:100%;overflow:visible}.kinetic-word{flex:0 0 auto}
+.kinetic-line{position:relative;height:100%;width:100%;display:flex;align-items:center;justify-content:center;gap:.2em;white-space:nowrap;letter-spacing:-1.35px;font-size:clamp(16px,6.2vw,30px);font-weight:680;line-height:1.04}
+.kinetic-word{display:inline-block;will-change:transform,opacity,filter;white-space:nowrap}
+.hero h1{height:104px;display:flex;align-items:center;justify-content:center;margin:0}
+.hero p{margin-top:11px}
+.modal-backdrop{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);opacity:0;visibility:hidden;transition:opacity .48s cubic-bezier(.22,1,.36,1),background-color .48s ease,backdrop-filter .68s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter .68s cubic-bezier(.22,1,.36,1),visibility 0s linear .68s}
+.modal-backdrop.open{opacity:1;visibility:visible;background:rgba(0,0,0,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:opacity .48s cubic-bezier(.22,1,.36,1),background-color .48s ease,backdrop-filter .68s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter .68s cubic-bezier(.22,1,.36,1),visibility 0s}
+.settings-sheet{width:min(100%,480px);border:1px solid rgba(255,255,255,.16);border-radius:28px;background:linear-gradient(145deg,rgba(37,38,43,.96),rgba(15,16,19,.97));box-shadow:0 25px 90px rgba(0,0,0,.55);padding:22px;opacity:0;filter:blur(12px);transform:translateY(38px) scale(.965);transition:opacity .48s cubic-bezier(.22,1,.36,1),filter .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.modal-backdrop.open .settings-sheet{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sheet-title{font-size:22px;font-weight:680;letter-spacing:-.7px}
+.sheet-close{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.07);font-size:20px;line-height:1;cursor:pointer;color:#ddd}
+.settings-group-label{font-size:10px;letter-spacing:1.8px;color:#858791;text-transform:uppercase;margin:0 0 10px 2px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-top:1px solid rgba(255,255,255,.085)}
+.setting-copy{min-width:0}.setting-name{font-size:14px;font-weight:580}.setting-description{font-size:11px;color:#898c96;margin-top:5px;line-height:1.4}
+.toggle{flex:0 0 auto;width:54px;height:32px;padding:3px;border:1px solid rgba(255,255,255,.17);border-radius:99px;background:#303137;cursor:pointer;position:relative;transition:background .45s ease,border-color .45s ease,box-shadow .45s ease}
+.toggle .toggle-thumb{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#fff,#d7d7dc);box-shadow:0 2px 8px rgba(0,0,0,.38);transition:transform .62s cubic-bezier(.22,1,.36,1),width .35s ease}
+.toggle[aria-checked="true"]{background:#f1f1f4;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.12)}
+.toggle[aria-checked="true"] .toggle-thumb{transform:translateX(22px);background:#17181c}
+.toggle:active .toggle-thumb{width:27px}
+.toggle:focus-visible{outline:2px solid #fff;outline-offset:4px}.btn:disabled{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.07);color:#696b73;box-shadow:none;cursor:not-allowed}.mode-warning{display:none;color:#ff666f;font-size:11px;text-align:center;line-height:1.4;margin:-2px 0 2px}.mode-warning.show{display:block}.actions .btn:disabled{opacity:.55}
+#snowCanvas,#sakuraCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s ease}#sakuraCanvas{will-change:opacity}
+#snowCanvas.active{opacity:.75}
+@media(min-width:600px){.modal-backdrop{align-items:center}.settings-sheet{margin:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Centered error dialog */
+.error-backdrop{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.error-backdrop.open{opacity:1;visibility:visible}
+.error-dialog{width:min(100%,390px);max-height:min(78svh,560px);display:flex;flex-direction:column;gap:16px;padding:25px 22px 20px;border:1px solid rgba(255,255,255,.2);border-radius:24px;background:#050505;color:#fff;box-shadow:0 24px 90px rgba(0,0,0,.7);transform:translateY(12px) scale(.98);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.error-backdrop.open .error-dialog{transform:translateY(0) scale(1)}
+.error-title{font-size:19px;font-weight:680;letter-spacing:-.4px;text-align:center}
+.error-message{max-height:42svh;overflow-y:auto;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap;color:#f4f4f5;font-size:14px;line-height:1.55;text-align:center;user-select:text;-webkit-user-select:text}
+/* Sakura theme — vivid pink palette with a cross-fade background */
+body.game-active{overflow-y:auto;overscroll-behavior-y:contain}body{transition:background-color .65s ease,color .65s ease}
+body:before{transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s ease}
+body.sakura{--line:rgba(232,155,177,.48);--muted:#987784;background:#fff5f8;color:#573846}
+body.sakura:before{inset:0;width:100%;height:100%;left:0;top:0;border-radius:0;opacity:1;background:linear-gradient(180deg,rgba(255,247,250,.66),rgba(255,239,245,.78)),url("https://cdn.imagetourls.com/uploads/tyImg/ursWuroy.jpg") center/cover no-repeat}
+body.sakura:after{width:75vw;height:75vw;right:-25vw;bottom:-24vh;opacity:.28;background:radial-gradient(circle,#ffc0cb 0,rgba(255,192,203,.2) 38%,transparent 72%)}
+body.sakura .panel{border-color:rgba(232,155,177,.55);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,246,249,.82));box-shadow:0 24px 80px rgba(151,93,112,.14)}
+body.sakura .brand span,body.sakura .eyebrow{color:#d9829b}
+body.sakura .hero p,body.sakura .hint,body.sakura .version{color:#987784}
+body.sakura .settings-trigger,body.sakura .btn,body.sakura .player,body.sakura .cell{border-color:rgba(232,155,177,.58);background-color:rgba(255,255,255,.78);color:#654452}
+body.sakura .btn.primary{background:linear-gradient(135deg,#ffc0cb,#ffd9e0);border-color:#f0a9ba;color:#633b49;box-shadow:0 8px 28px rgba(225,151,171,.2)}
+body.sakura .btn.primary:hover{background:#ffd0d9}
+body.sakura .btn:disabled{background:rgba(255,255,255,.55);color:#b99aa5;border-color:rgba(232,155,177,.28)}
+body.sakura .field{background:rgba(255,255,255,.88);border-color:rgba(232,155,177,.55);color:#573846}
+body.sakura .field:focus{border-color:#e9a1b3;box-shadow:0 0 0 4px rgba(255,192,203,.24)}
+body.sakura .player.active,body.sakura .cell.win{background:rgba(255,192,203,.42);border-color:#e9a1b3}
+body.sakura .cell.x{color:#c97891}body.sakura .cell.o{color:#8e7180}
+body.sakura .win-strike line{stroke:#d98da3;filter:drop-shadow(0 0 5px rgba(217,141,163,.25))}
+body.sakura .status,body.sakura .symbol,body.sakura .waiting-code{color:#573846}
+body.sakura .waiting-label,body.sakura .room,body.sakura .player small{color:#987784}
+body.sakura .waiting-exit{color:#49343d;-webkit-text-fill-color:#49343d;text-shadow:none;background:rgba(255,250,252,.94);border-color:rgba(125,75,91,.32)}
+body.sakura .waiting-copy,body.sakura .copy{color:#c97891}
+body.sakura .settings-sheet{border-color:rgba(232,155,177,.55);background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,244,248,.98));color:#573846}
+body.sakura .toggle[aria-checked="true"]{background:#ffc0cb;border-color:#e9a1b3;box-shadow:0 0 18px rgba(255,192,203,.35)}
+body.sakura .toggle[aria-checked="true"] .toggle-thumb{background:#fff}
+body.sakura .toast{background:rgba(255,250,252,.97);color:#573846}
+body.sakura .panel,body.sakura .settings-trigger,body.sakura .btn,body.sakura .player,body.sakura .cell,body.sakura .settings-sheet{transition:background-color .55s ease,border-color .55s ease,color .55s ease,box-shadow .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.toggle:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed;pointer-events:none}
+
+
+/* Refined KerriPlay identity and lobby controls */
+header{display:none}
+.app{padding-top:calc(env(safe-area-inset-top) + 30px)}
+.hero{margin-bottom:26px}
+.hero-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0 auto 19px}
+.logo-symbols{display:flex;align-items:center;justify-content:center;gap:clamp(13px,4vw,23px);height:clamp(104px,29vw,150px);font-size:clamp(112px,31vw,158px);font-weight:950;letter-spacing:-.105em;line-height:.82}
+.logo-x,.logo-o{display:block;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Arial,sans-serif;font-weight:950;letter-spacing:-.105em}
+.logo-x{transform:translateY(-2px)}
+.logo-o{font-weight:850;letter-spacing:-.095em}
+.logo-slash{width:3px;height:clamp(67px,18vw,91px);border-radius:8px;background:currentColor;opacity:.24;transform:rotate(17deg);margin:0 2px}
+.logo-name{font-size:clamp(38px,10.5vw,53px);font-weight:850;letter-spacing:-2.7px;line-height:1.04;background:linear-gradient(110deg,#fff 5%,#777b85 28%,#fff 49%,#858994 72%,#fff 95%);background-size:230% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:kerriShimmer 5.2s ease-in-out infinite}
+@keyframes kerriShimmer{0%{background-position:100% 50%}50%{background-position:0 50%}100%{background-position:100% 50%}}
+.hero .eyebrow{margin:0 0 11px;font-size:12px;letter-spacing:3px;color:#a2a4ad}
+.hero p{margin:0;color:#9699a3;font-size:13px}
+.below-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:17px 5px 0;min-height:38px}
+.below-panel .version{font-size:10px;letter-spacing:1.35px;color:#777b85}
+.settings-text{border:0;background:transparent;padding:8px 0 8px 12px;color:#e8e9ed;font-size:13px;font-weight:620;letter-spacing:.1px;cursor:pointer;transition:opacity .25s ease,transform .25s ease}
+.settings-text:active{opacity:.65;transform:scale(.97)}
+.footer{padding-top:20px;font-size:9px;letter-spacing:2px;opacity:.62}
+body.sakura .logo-name{background-image:linear-gradient(110deg,#fff 5%,#ffc0cb 28%,#fff 50%,#eaa4b6 72%,#fff 95%);background-size:230% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body.sakura .logo-symbols{color:#d98da3}
+body.sakura .hero .eyebrow{color:#c97891}
+body.sakura .settings-text{color:#8f596b}
+body.sakura .below-panel .version{color:#987784}
+@media(max-height:700px){.app{padding-top:calc(env(safe-area-inset-top) + 16px)}.logo-symbols{height:clamp(82px,23vw,116px);font-size:clamp(88px,25vw,124px)}.logo-name{font-size:clamp(34px,9vw,44px)}.hero-logo{margin-bottom:12px}.hero{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.logo-name{animation:none}}
+
+/* Smooth screen handoff: blur the outgoing game and reveal the lobby underneath */
+@keyframes lobbyReturn{0%{opacity:0;transform:translateY(15px) scale(.982);filter:blur(16px)}58%{opacity:.94;filter:blur(3px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes gameArrival{0%{opacity:0;transform:translateY(16px) scale(.98);filter:blur(12px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+#lobby.screen-entering{position:relative;z-index:4;animation:lobbyReturn .68s cubic-bezier(.22,1,.36,1) both;will-change:opacity,transform,filter}#lobby.screen-entering header,#lobby.screen-entering .hero,#lobby.screen-entering .panel{animation:none!important}
+#game.show:not(.leaving){animation:gameArrival .62s cubic-bezier(.22,1,.36,1) both}
+#game.leaving{z-index:3;opacity:0;transform:translateY(15px) scale(.975);filter:blur(16px);transition:opacity .68s cubic-bezier(.22,1,.36,1),transform .68s cubic-bezier(.22,1,.36,1),filter .68s cubic-bezier(.22,1,.36,1);will-change:opacity,transform,filter}
+#snowCanvas,#sakuraCanvas{z-index:0}
+#lobby .actions .btn{position:relative;z-index:3;pointer-events:auto;touch-action:manipulation}
+#lobby .actions .btn:disabled{pointer-events:none}
+@media(prefers-reduced-motion:reduce){#lobby.screen-entering,#game.show:not(.leaving){animation:none}}
+/* iOS tap recovery: inactive screens never sit above the active screen */
+#lobby[aria-hidden="true"],#game[aria-hidden="true"]{pointer-events:none!important}
+#lobby button,#game button{touch-action:manipulation}
+#lobby{position:relative;z-index:2}
+#game{position:relative;z-index:1}
+/* KerriPlay motion system */
+.social-overlay,.social-sheet,.soc-btn,.soc-small,.soc-row,.soc-avatar,.soc-input,.soc-bubble,.soc-tab{transition-timing-function:cubic-bezier(.22,1,.36,1)}
+.social-sheet{will-change:transform,opacity,filter}
+.soc-input{transition:background .38s cubic-bezier(.22,1,.36,1),border-color .38s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1)}
+.soc-input:focus{border-color:rgba(255,255,255,.48);background:rgba(255,255,255,.075);box-shadow:0 0 0 4px rgba(255,255,255,.045),0 8px 26px rgba(0,0,0,.12);transform:translateY(-1px)}
+.soc-avatar-preview{width:88px;height:88px;border-radius:50%;overflow:hidden;display:grid;place-items:center;margin:2px auto 12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);box-shadow:0 10px 32px rgba(0,0,0,.22)}
+.soc-avatar-preview img{width:100%;height:100%;object-fit:cover;animation:avatarReveal .48s cubic-bezier(.22,1,.36,1)}
+@keyframes avatarReveal{from{opacity:0;transform:scale(.88);filter:blur(5px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+body.sakura .soc-input:focus{border-color:#e6a0b4;box-shadow:0 0 0 4px rgba(230,160,180,.16),0 8px 26px rgba(139,76,98,.1)}
+@media(prefers-reduced-motion:reduce){.soc-avatar-preview img{animation:none!important;opacity:1!important}}
+
+/* Single-pass motion tuning: shorter, smoother entrances without replaying */
+header,.hero,.panel{animation-duration:.78s!important;animation-iteration-count:1!important}
+#lobby.screen-entering{animation-duration:.68s!important;animation-iteration-count:1!important}
+#game.show:not(.leaving){animation-duration:.54s!important;animation-iteration-count:1!important}
+.cell.marked{animation-duration:.28s!important;animation-iteration-count:1!important}
+.win-strike line{animation-duration:.78s!important;animation-iteration-count:1!important}
+@media(prefers-reduced-motion:reduce){header,.hero,.panel,.cell.marked,.win-strike line{animation:none!important}}
+html.sakura-preload,html.sakura-preload body{background:#fff5f8!important;color:#573846!important}html.sakura-preload body:before{inset:0;width:100%;height:100%;left:0;top:0;border-radius:0;opacity:1;background:linear-gradient(180deg,rgba(255,247,250,.66),rgba(255,239,245,.78)),url("https://cdn.imagetourls.com/uploads/tyImg/ursWuroy.jpg") center/cover no-repeat}html.sakura-preload body:after{width:75vw;height:75vw;right:-25vw;bottom:-24vh;opacity:.28;background:radial-gradient(circle,#ffc0cb 0,rgba(255,192,203,.2) 38%,transparent 72%)}
+</style>
+<style>
+.game-chat{display:none;margin:18px 0 2px;padding:13px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(255,255,255,.035);text-align:left}
+.game-chat.active{display:block}
+.game-chat-title{font-size:13px;font-weight:700;letter-spacing:.02em;margin:0 0 9px}
+.game-chat-messages{display:flex;flex-direction:column;gap:7px;max-height:150px;min-height:42px;overflow:auto;padding:2px 1px 9px}
+.game-chat-empty{font-size:12px;opacity:.55;padding:12px 3px;text-align:center}
+.game-chat-message{max-width:88%;align-self:flex-start;border:1px solid rgba(255,255,255,.1);border-radius:12px 12px 12px 4px;background:rgba(255,255,255,.08);padding:7px 10px;font-size:12px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.game-chat-message.mine{align-self:flex-end;background:rgba(255,255,255,.88);color:#17181c;border-radius:12px 12px 4px 12px}
+.game-chat-form{display:flex;gap:7px;align-items:center;border-top:1px solid rgba(255,255,255,.1);padding-top:9px}
+.game-chat-form input{flex:1;min-width:0;height:39px;border:1px solid rgba(255,255,255,.15);border-radius:11px;background:rgba(255,255,255,.07);color:inherit;padding:0 11px;font:inherit;font-size:12px;outline:none}
+.game-chat-form button{height:39px;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.88);color:#17181c;padding:0 12px;font-size:12px;font-weight:650}
+body.sakura .game-chat{border-color:rgba(205,133,155,.35);background:rgba(255,255,255,.28)}
+body.sakura .game-chat-message{border-color:rgba(205,133,155,.22);background:rgba(255,255,255,.65)}
+body.sakura .game-chat-message.mine{background:#f4c2d0;color:#633b49}
+body.sakura .game-chat-form{border-color:rgba(205,133,155,.3)}
+body.sakura .game-chat-form input{border-color:rgba(205,133,155,.4);background:rgba(255,255,255,.65);color:#573846}
+body.sakura .game-chat-form button{border-color:#e9a1b3;background:#f4c2d0;color:#633b49}
+
+/* Chat/game polish: safe-area spacing, lightweight incremental updates and aligned marks. */
+.game-actions{margin-bottom:calc(10px + env(safe-area-inset-bottom));padding-bottom:2px}
+.game-chat{contain:layout paint}
+.game-chat-message{content-visibility:auto;contain-intrinsic-size:32px}
+.game-chat-form button:disabled{opacity:.55;cursor:wait}
+.soc-quick-heart{position:absolute;right:5px;bottom:5px;width:28px;height:26px;padding:0;border:1px solid rgba(255,105,145,.25);border-radius:9px;background:rgba(255,105,145,.09);font-size:13px;line-height:1;opacity:.72;transition:transform .2s ease,opacity .2s ease}
+.soc-quick-heart:active{transform:scale(.84);opacity:1}
+.soc-bubble{padding-bottom:34px}
+body.minecraft .players .xo-mark{display:inline-block;margin-left:7px;transform:translateX(5px)}
+.xo-divider{display:inline-block;transform:translateY(-.5px) scaleX(.72);transform-origin:center;margin:0 1px;color:currentColor;opacity:.72;font-weight:400}
+body.minecraft .xo-divider{transform:translateY(-1px) scaleX(.85);margin:0 2px}
+body.minecraft:not(.mc-pink) .minecraft-accent-option[data-minecraft-accent="pink"] span:nth-child(2){color:#fff!important}
+body.minecraft.mc-pink .minecraft-accent-option[data-minecraft-accent="pink"] span:nth-child(2){color:#111!important}
+body.theme-switching,body.theme-switching .app *{transition:none!important}
+</style>
+<style id="ios-tap-recovery">
+/* Reliable iOS hit-testing: keep the interactive app above decorative layers. */
+.app{position:relative!important;z-index:10!important;isolation:isolate}
+#lobby,.below-panel,#accountOpen{position:relative;z-index:11;pointer-events:auto!important;touch-action:manipulation}
+#lobby .actions,#lobby .actions button,.below-panel button{pointer-events:auto!important;touch-action:manipulation}
+#lobby .actions{display:grid;grid-template-columns:1fr;gap:10px}#lobby .actions>.btn{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0!important;height:56px!important;min-height:56px!important;max-height:56px!important;padding:17px 18px!important;font-size:15px!important;line-height:1.2!important;font-weight:600!important;margin:0!important;flex:0 0 56px!important}
+#snowCanvas,#sakuraCanvas{z-index:0!important;pointer-events:none!important}
+/* One owner for lobby return motion: prevent panelIn from replaying on display restore. */
+#lobby.panel{animation:none!important}
+#lobby.panel.screen-entering{animation:lobbyReturn .72s cubic-bezier(.22,1,.36,1) both!important;will-change:opacity,transform,filter}
+#lobby.panel.screen-entering * ,#lobby.panel.screen-entering *::before,#lobby.panel.screen-entering *::after{animation:none!important}
+
+/* Startup: animate the app shell once, not header/hero/panel independently. */
+@keyframes appStartupOnce{from{opacity:0;transform:translateY(10px) scale(.992);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.app{animation:appStartupOnce .72s cubic-bezier(.22,1,.36,1) both!important;will-change:opacity,transform,filter}
+.app>header,.app>.hero,.app>.panel,.app>.below-panel{animation:none!important}
+#lobby.panel:not(.screen-entering){animation:none!important}
+#game.show:not(.leaving){animation:gameArrival .54s cubic-bezier(.22,1,.36,1) both!important}
+@media(prefers-reduced-motion:reduce){.app{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}}
+</style>
+
+<style id="minecraft-theme-styles">
+@font-face{font-family:"Minecraft Rus";src:url("./assets/minecraft-rus-regular1.woff2?v=20261223-minecraft-font1") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+body.minecraft{--line:rgba(151,205,133,.48);--muted:#c0c6a9;background:#17251d;color:#f0f0d7}
+body.minecraft:before{inset:0;width:100%;height:100%;left:0;top:0;border-radius:0;opacity:1;background:linear-gradient(180deg,rgba(14,29,20,.48),rgba(17,34,23,.78)),url("https://cdn.imagetourls.com/uploads/tyImg/17wPJKEWS.jpg") center/cover no-repeat}
+body.minecraft:after{width:75vw;height:75vw;right:-24vw;bottom:-24vh;opacity:.24;background:radial-gradient(circle,#9edb83 0,rgba(121,188,100,.18) 40%,transparent 72%)}
+body.minecraft,body.minecraft *{font-family:"Minecraft Rus",sans-serif!important;letter-spacing:0!important}
+body.minecraft .panel{border-color:rgba(158,211,137,.42);background:linear-gradient(145deg,rgba(26,48,33,.88),rgba(15,31,22,.88));box-shadow:0 24px 80px rgba(0,0,0,.32)}
+body.minecraft .brand span,body.minecraft .eyebrow{color:#b4db8b}
+body.minecraft .hero p,body.minecraft .hint,body.minecraft .version{color:#d0d5b5}
+body.minecraft .settings-trigger,body.minecraft .btn,body.minecraft .player,body.minecraft .cell{border-color:rgba(164,207,137,.52);background-color:rgba(28,53,35,.82);color:#f0f0d7}
+body.minecraft .btn.primary{background:linear-gradient(135deg,#9dcc79,#d4d69a);border-color:#b9d88d;color:#203522;box-shadow:0 8px 28px rgba(91,145,66,.24)}
+body.minecraft .btn:disabled{background:rgba(20,37,25,.7);color:#9ba78d;border-color:rgba(164,207,137,.2)}
+body.minecraft .field{background:rgba(16,31,21,.88);border-color:rgba(164,207,137,.45);color:#f0f0d7}
+body.minecraft .field:focus{border-color:#b5dc8c;box-shadow:0 0 0 4px rgba(163,207,126,.2)}
+body.minecraft .player.active,body.minecraft .cell.win{background:rgba(145,190,103,.35);border-color:#b5dc8c}
+body.minecraft .cell.x{color:#d7e99d}body.minecraft .cell.o{color:#9ed8a5}
+body.minecraft .win-strike line{stroke:#d6e99a;filter:drop-shadow(0 0 5px rgba(214,233,154,.35))}
+body.minecraft .status,body.minecraft .symbol,body.minecraft .waiting-code{color:#f0f0d7}
+body.minecraft .waiting-label,body.minecraft .room,body.minecraft .player small{color:#c0cba9}
+body.minecraft .waiting-exit{color:#f0f0d7;-webkit-text-fill-color:#f0f0d7;text-shadow:none;background:rgba(24,43,29,.94);border-color:rgba(164,207,137,.38)}
+body.minecraft .waiting-copy,body.minecraft .copy{color:#b8d88e}
+body.minecraft .settings-sheet{border-color:rgba(164,207,137,.45);background:linear-gradient(145deg,rgba(31,52,36,.99),rgba(15,30,21,.99));color:#f0f0d7}
+body.minecraft .toggle[aria-checked="true"]{background:#a9d183;border-color:#c4e5a0;box-shadow:0 0 18px rgba(169,209,131,.3)}
+body.minecraft .toggle[aria-checked="true"] .toggle-thumb{background:#203522}
+body.minecraft .toast{background:rgba(24,43,29,.97);color:#f0f0d7}
+body.minecraft .logo-name{background-image:linear-gradient(110deg,#f5f0cf 5%,#b5df8e 28%,#fff5d6 50%,#8fc77e 72%,#f5f0cf 95%);background-size:230% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body.minecraft .logo-symbols{color:#b5df8e}
+body.minecraft .settings-text{color:#c6dda9}
+body.minecraft .game-chat{border-color:rgba(164,207,137,.32);background:rgba(25,47,31,.38)}
+body.minecraft .game-chat-message{border-color:rgba(164,207,137,.2);background:rgba(31,56,37,.7)}
+body.minecraft .game-chat-message.mine{background:#a9d183;color:#203522}
+body.minecraft .game-chat-form{border-color:rgba(164,207,137,.3)}
+body.minecraft .game-chat-form input{border-color:rgba(164,207,137,.4);background:rgba(16,31,21,.7);color:#f0f0d7}
+body.minecraft .game-chat-form button{border-color:#b5dc8c;background:#a9d183;color:#203522}
+
+/* Minecraft accent picker: unfolds only while the Minecraft theme is active. */
+.minecraft-accent-picker{max-height:0;opacity:0;overflow:hidden;transform:translateY(-12px);filter:blur(8px);margin-top:0;transition:max-height .62s cubic-bezier(.22,1,.36,1),opacity .42s ease,transform .62s cubic-bezier(.22,1,.36,1),filter .5s ease,margin-top .62s ease}
+.minecraft-accent-picker.open{max-height:92px;opacity:1;transform:translateY(0);filter:blur(0);margin-top:10px}
+.minecraft-accent-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:2px 0 3px}
+.minecraft-accent-option{display:flex;align-items:center;gap:7px;min-width:0;padding:10px 9px;border:1px solid rgba(164,207,137,.35);border-radius:12px;background:rgba(28,53,35,.6);color:#f0f0d7;font:inherit;font-size:11px;transition:transform .28s ease,border-color .28s ease,background .28s ease}
+.minecraft-accent-option:active{transform:scale(.97)}
+.minecraft-accent-option .accent-swatch{width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:#a9d183;box-shadow:0 0 0 2px rgba(255,255,255,.16)}
+.minecraft-accent-option.pink .accent-swatch{background:#ffc0cb}
+.minecraft-accent-option[aria-pressed="true"]{border-color:#d5e6bd;background:rgba(255,255,255,.12)}
+.minecraft-accent-option .accent-check{position:relative;display:inline-block;flex:0 0 11px;width:11px;height:12px;margin-left:auto;opacity:0;transform:scale(.65);transition:opacity .25s ease,transform .25s ease;font-size:0!important;line-height:0;color:#d5e6bd}
+.minecraft-accent-option .accent-check::before{content:"";position:absolute;inset:1px 0 1px 0;background:currentColor;clip-path:polygon(0 40%,25% 40%,25% 60%,50% 60%,50% 40%,75% 20%,75% 0,100% 0,100% 20%,50% 60%,50% 80%,25% 80%,25% 60%,0 60%);image-rendering:pixelated}
+.minecraft-accent-option[aria-pressed="true"] .accent-check{opacity:1;transform:scale(1)}
+body.minecraft .minecraft-accent-option .accent-check{font-family:"Minecraft Rus",sans-serif!important;font-weight:400!important}
+/* Minecraft keeps its world wallpaper; the pink accent changes the interface palette. */
+body.minecraft.mc-pink{--line:rgba(217,135,161,.48);--muted:#987784;color:#573846}
+body.minecraft.mc-pink:before{background:linear-gradient(180deg,rgba(255,247,250,.62),rgba(255,239,245,.76)),url("https://cdn.imagetourls.com/uploads/tyImg/17wPJKEWS.jpg") center/cover no-repeat}
+body.minecraft.mc-pink:after{background:radial-gradient(circle,#ffc0cb 0,rgba(255,192,203,.2) 38%,transparent 72%)}
+body.minecraft.mc-pink .panel{border-color:rgba(217,135,161,.48);background:linear-gradient(145deg,rgba(255,250,252,.9),rgba(255,237,243,.88));color:#573846}
+body.minecraft.mc-pink .brand span,body.minecraft.mc-pink .eyebrow,body.minecraft.mc-pink .settings-text{color:#a85f78}
+body.minecraft.mc-pink .hero p,body.minecraft.mc-pink .hint,body.minecraft.mc-pink .version{color:#987784}
+body.minecraft.mc-pink .settings-trigger,body.minecraft.mc-pink .btn,body.minecraft.mc-pink .player,body.minecraft.mc-pink .cell{border-color:rgba(217,135,161,.48);background-color:rgba(255,255,255,.72);color:#704657}
+body.minecraft.mc-pink .btn.primary{background:linear-gradient(135deg,#ffc0cb,#ffdce4);border-color:#e9a1b3;color:#633b49;box-shadow:0 8px 26px rgba(225,151,171,.2)}
+body.minecraft.mc-pink .field{background:rgba(255,255,255,.86);border-color:rgba(218,145,166,.55);color:#573846}
+body.minecraft.mc-pink .field:focus{border-color:#dc91a8;box-shadow:0 0 0 4px rgba(255,192,203,.24)}
+body.minecraft.mc-pink .player.active,body.minecraft.mc-pink .cell.win{background:rgba(255,192,203,.48);border-color:#e9a1b3}
+body.minecraft.mc-pink .cell.x,body.minecraft.mc-pink .cell.o,body.minecraft.mc-pink .status,body.minecraft.mc-pink .symbol,body.minecraft.mc-pink .waiting-code{color:#704657}
+body.minecraft.mc-pink .waiting-label,body.minecraft.mc-pink .room,body.minecraft.mc-pink .player small{color:#987784}
+body.minecraft.mc-pink .waiting-exit{color:#704657;-webkit-text-fill-color:#704657;background:rgba(255,255,255,.8);border-color:rgba(217,135,161,.45)}
+body.minecraft.mc-pink .waiting-copy,body.minecraft.mc-pink .copy{color:#a85f78}
+body.minecraft.mc-pink .settings-sheet{border-color:rgba(226,151,172,.55);background:linear-gradient(145deg,rgba(255,250,252,.99),rgba(255,237,243,.99));color:#573846}
+body.minecraft.mc-pink .toggle[aria-checked="true"]{background:#f4c2d0;border-color:#e9a1b3;box-shadow:0 0 18px rgba(225,151,171,.25)}
+body.minecraft.mc-pink .toggle[aria-checked="true"] .toggle-thumb{background:#704657}
+body.minecraft.mc-pink .toast{background:rgba(255,244,247,.98);color:#704657;border-color:rgba(217,135,161,.35)}
+body.minecraft.mc-pink .logo-name{background-image:linear-gradient(110deg,#704657 5%,#d98da3 28%,#fff5f8 50%,#c97891 72%,#704657 95%)}
+body.minecraft.mc-pink .logo-symbols{color:#c97891}
+body.minecraft.mc-pink .game-chat{border-color:rgba(217,135,161,.32);background:rgba(255,255,255,.42)}
+body.minecraft.mc-pink .game-chat-message{border-color:rgba(217,135,161,.25);background:rgba(255,255,255,.82);color:#573846}
+body.minecraft.mc-pink .game-chat-message.mine{background:#f4c2d0;color:#633b49}
+body.minecraft.mc-pink .game-chat-form{border-color:rgba(217,135,161,.3)}
+body.minecraft.mc-pink .game-chat-form input{border-color:rgba(218,145,166,.45);background:rgba(255,255,255,.82);color:#573846}
+body.minecraft.mc-pink .game-chat-form button{border-color:#e9a1b3;background:#f4c2d0;color:#633b49}
+
+html.kerri-browser-only,html.kerri-browser-only body{background:#08090c!important;min-height:100%;height:100%;overflow:hidden}html.kerri-browser-only body>*:not(#installGate){display:none!important}#installGate{display:none}html.kerri-browser-only #installGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:28px;background:radial-gradient(ellipse at 50% 15%,rgba(255,255,255,.09),transparent 55%),#08090c;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;text-align:center}#installGate .install-card{width:min(100%,390px);padding:30px 24px;border:1px solid rgba(255,255,255,.13);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 24px 80px rgba(0,0,0,.32)}#installGate .install-logo{font-size:30px;font-weight:750;letter-spacing:-1.3px;margin-bottom:24px}#installGate h1{font-size:22px;letter-spacing:-.6px;margin:0 0 12px}#installGate p{font-size:14px;line-height:1.6;color:#a6a8b1;margin:0}#installGate .install-steps{margin-top:22px;padding:15px;border-radius:16px;background:rgba(255,255,255,.045);font-size:13px;line-height:1.8;color:#e6e7eb}#installGate .install-note{margin-top:18px;font-size:11px;color:#777b85}html.kerri-standalone #installGate{display:none!important}</style>
+
+<style id="room-code-shine">
+:root{--room-shine-base:#fff;--room-shine-highlight:#fff}
+body.sakura{--room-shine-base:#e99bb1;--room-shine-highlight:#fff}
+body.minecraft.mc-pink{--room-shine-base:#e99bb1;--room-shine-highlight:#fff}
+body.minecraft:not(.mc-pink){--room-shine-base:#fff;--room-shine-highlight:#a8e6b1}
+.btn-shine{display:inline-block;position:relative;color:var(--room-shine-base);-webkit-text-fill-color:var(--room-shine-base)}
+.btn-shine::after{content:attr(data-shine);position:absolute;inset:0;display:block;white-space:inherit;pointer-events:none;color:transparent;background:linear-gradient(100deg,transparent 0%,transparent 42%,var(--room-shine-highlight) 50%,transparent 58%,transparent 100%);background-size:180px 100%;background-repeat:no-repeat;background-position:-180px 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:roomCodeShine 3s linear infinite}
+@keyframes roomCodeShine{0%{background-position:-180px 50%}100%{background-position:calc(100% + 180px) 50%}}
+.waiting-code.btn-shine{font-size:clamp(42px,13vw,64px);font-weight:800;letter-spacing:7px;line-height:1.05}
+.room strong.btn-shine{font-weight:800;letter-spacing:1.8px}
+.game-content{opacity:1;transform:translateY(0) scale(1);filter:blur(0);transition:opacity .68s cubic-bezier(.22,1,.36,1),transform .78s cubic-bezier(.22,1,.36,1),filter .78s cubic-bezier(.22,1,.36,1);will-change:opacity,transform,filter}
+.game-content.opponent-left{opacity:0;transform:translateY(18px) scale(.975);filter:blur(14px);pointer-events:none}
+.game-content.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){.btn-shine,.btn-shine::after{animation:none}.btn-shine::after{display:none}.btn-shine{background:none;-webkit-text-fill-color:var(--room-shine-base);color:var(--room-shine-base)}.game-content{transition:none!important}}
+</style>
+
+<style id="smooth-app-entry">
+@keyframes kerriSmoothStartup{from{opacity:0;transform:translate3d(0,7px,0) scale(.996)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.app{animation:kerriSmoothStartup .48s cubic-bezier(.2,.8,.2,1) both!important;will-change:opacity,transform}
+.app>header,.app>.hero,.app>.panel,.app>.below-panel,#lobby.panel:not(.screen-entering){animation:none!important}
+@keyframes lobbyReturn{0%{opacity:0;transform:translateY(10px) scale(.99);filter:none}100%{opacity:1;transform:translateY(0) scale(1);filter:none}}
+@keyframes gameArrival{0%{opacity:0;transform:translateY(10px) scale(.99);filter:none}100%{opacity:1;transform:translateY(0) scale(1);filter:none}}
+#lobby.screen-entering,#lobby.panel.screen-entering,#game.show:not(.leaving),#game.leaving,#game.leaving .game-content{filter:none!important}
+.btn:active,.cell:active{filter:none!important}
+.modal-backdrop,.modal-backdrop.open{transition:opacity .14s ease,background-color .14s ease,backdrop-filter .14s ease,-webkit-backdrop-filter .14s ease,visibility 0s}
+.modal-backdrop.open{backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
+.settings-sheet{filter:none!important;transition:opacity .2s ease,transform .28s cubic-bezier(.2,.8,.2,1)!important}
+.modal-backdrop.open .settings-sheet{filter:none!important}
+@media(prefers-reduced-motion:reduce){.app{animation:none!important;will-change:auto!important;opacity:1!important;transform:none!important}}
+</style>
+<style id="motion-styles">
+.settings-sheet{max-height:88svh;overflow-y:auto;transition:opacity .35s ease,transform .6s cubic-bezier(.34,1.4,.5,1),color .5s,border-color .5s,box-shadow .5s,background-color .5s!important}
+#intro{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(circle at 50% 45%,#1d1f2a,#050506 70%);color:#fff;animation:inOut 1.2s cubic-bezier(.76,0,.24,1) 3s forwards}
+#intro svg{width:min(70vw,300px);overflow:visible;fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 14px rgba(255,255,255,.45));animation:inPulse .9s ease 1.7s}
+#intro svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:inDraw .9s cubic-bezier(.65,0,.3,1) calc(var(--d)*1.5) forwards}
+#intro .nm{display:flex;font-size:44px;font-weight:850;letter-spacing:-1.5px}
+#intro i{font-style:normal;opacity:0;animation:inUp 1.1s cubic-bezier(.16,1,.3,1) calc(1.3s + var(--i)*80ms) forwards}
+#intro b{position:absolute;width:90px;height:90px;border:1px solid #fff;border-radius:50%;opacity:0;animation:inRing 1.8s cubic-bezier(.16,1,.3,1) 1.6s}
+@keyframes inDraw{to{stroke-dashoffset:0}}
+@keyframes inUp{from{opacity:0;transform:translateY(34px) scale(.7);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes inPulse{50%{transform:scale(1.09)}}
+@keyframes inRing{0%{opacity:.7;transform:scale(.3)}100%{opacity:0;transform:scale(9)}}
+@keyframes inOut{from{clip-path:inset(0 0 0 0 round 0)}to{clip-path:inset(0 0 100% 0 round 0 0 50% 50%);filter:blur(10px);visibility:hidden}}
+#settingsModal,#settingsModal.open{transition:opacity .6s ease,background-color .6s ease,backdrop-filter .6s ease,-webkit-backdrop-filter .6s ease,visibility .6s!important}
+#settingsModal:not(.open){pointer-events:none}
+#settingsModal .settings-sheet{transition:opacity .6s ease,transform .95s cubic-bezier(.22,1.25,.36,1),filter .7s ease,color .6s,border-color .6s,box-shadow .6s,background-color .6s!important}
+#settingsModal:not(.open) .settings-sheet{transform:translateY(140px) scale(.88)!important;filter:blur(9px)!important}
+.toggle .toggle-thumb{transition:transform .85s cubic-bezier(.34,1.4,.4,1),width .45s ease!important}
+#settingsModal:not(.open){transition:opacity .75s ease .1s,background-color .75s,backdrop-filter .75s,-webkit-backdrop-filter .75s,visibility .85s!important}
+#settingsModal:not(.open) .settings-sheet{transition:opacity .65s ease .08s,transform .8s cubic-bezier(.55,0,.2,1),filter .7s ease!important;transform:translateY(90px) scale(.9)!important}
+.ghost,.ghost *{animation:none!important;transition:none!important;pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+</head>
+<body><div id="intro" aria-hidden="true"><b></b><svg viewBox="0 0 220 100"><path pathLength="1" style="--d:.1s" d="M20 20L80 80"/><path pathLength="1" style="--d:.3s" d="M80 20L20 80"/><path pathLength="1" style="--d:.5s;opacity:.35" d="M122 14L98 86"/><circle pathLength="1" style="--d:.65s" cx="170" cy="50" r="32"/></svg><div class="nm"><i style="--i:0">K</i><i style="--i:1">e</i><i style="--i:2">r</i><i style="--i:3">r</i><i style="--i:4">i</i><i style="--i:5">P</i><i style="--i:6">l</i><i style="--i:7">a</i><i style="--i:8">y</i></div></div>
+<div id="installGate" role="main" aria-labelledby="installGateTitle"><div class="install-card"><div class="install-logo">KerriPlay</div><h1 id="installGateTitle">Установите приложение</h1><p>Полная версия KerriPlay доступна после добавления на экран «Домой».</p><div class="install-steps"><strong>Как установить на iPhone:</strong><br>1. Нажмите «Поделиться» в Safari.<br>2. Выберите «На экран Домой».<br>3. Нажмите «Добавить» и откройте KerriPlay с иконки.</div><div class="install-note">Откройте приложение с рабочего стола, чтобы играть и общаться.</div></div></div>
+<main class="app">
+
+<section class="hero">
+<div class="hero-logo" aria-label="X O KerriPlay">
+  <div class="logo-symbols"><span class="logo-x">X</span><span class="logo-slash"></span><span class="logo-o">O</span></div>
+  <div class="logo-name">KerriPlay</div>
+</div>
+<div class="eyebrow">Игра на двоих</div>
+<p>Крестики-нолики онлайн —<br>создай комнату и пригласи друга.</p>
+</section>
+<section class="panel" id="lobby">
+<div class="actions">
+<button class="btn primary" id="createBtn">Создать игру</button>
+<button class="btn account-entry" id="accountOpen" type="button">Аккаунт</button>
+<button class="btn" id="showJoinBtn">Присоединиться по коду</button>
+</div>
+<div class="join" id="joinBox" inert aria-hidden="true"><input class="field" id="roomInput" placeholder="Введите код" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="paste-btn" id="pasteBtn" type="button">Вставить</button><button class="btn primary" id="joinBtn">Войти в игру</button></div>
+<p class="hint" id="lobbyHint">Для онлайн-игры, друзей и чатов войдите в аккаунт.</p>
+</section>
+<section class="panel game" id="game" hidden>
+<div class="waiting-room" id="waitingRoom"><button class="waiting-exit" id="waitingExit" type="button">Выйти</button><div class="waiting-label">КОМНАТА ДЛЯ ИГРЫ</div><div class="waiting-code btn-shine" id="waitingCode" data-shine="——----">——----</div><button class="waiting-copy" id="waitingCopy">Скопировать</button><div class="waiting-message">Ожидаем захода второго игрока</div></div><div class="game-content" id="gameContent"><div class="game-top"><div class="room">КОМНАТА <strong class="btn-shine" id="roomCode" data-shine="———">———</strong></div><button class="copy" id="copyBtn">Скопировать код</button></div>
+<div class="players"><div class="player" id="playerX"><div><small>ИГРОК 1</small><div>Вы <span class="xo-divider">/</span> <span class="xo-mark">X</span></div></div><div class="symbol">×</div></div><div class="player" id="playerO"><div><small>ИГРОК 2</small><div>Друг <span class="xo-divider">/</span> <span class="xo-mark">O</span></div></div><div class="symbol">○</div></div></div>
+<div class="status" id="status">Ожидание второго игрока…</div>
+<div class="board" id="board" aria-label="Игровое поле"></div><section class="game-chat" id="gameChat" aria-label="Чат игры"><div class="game-chat-title">Чат комнаты</div><div class="game-chat-messages" id="gameChatMessages" aria-live="polite"><div class="game-chat-empty">Сообщения появятся здесь</div></div><form class="game-chat-form" id="gameChatForm"><input id="gameChatInput" maxlength="1000" autocomplete="off" placeholder="Написать сообщение…" aria-label="Сообщение"><button type="submit" id="gameChatSend">Отправить</button></form></section>
+<div class="game-actions"><button class="btn subtle" id="rematchBtn" disabled>Реванш</button><button class="btn subtle" id="leaveBtn">Выйти</button></div></div>
+</section>
+<div class="below-panel"><button class="settings-text" id="chatsOpen" type="button">Сообщения</button><button class="settings-text" id="settingsOpen" type="button">Настройки</button></div>
+
+</main>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<canvas id="sakuraCanvas" aria-hidden="true"></canvas>
+<div class="modal-backdrop" id="settingsModal" aria-hidden="true"><section class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="sheet-head"><div class="sheet-title" id="settingsTitle">Настройки</div><button class="sheet-close" id="settingsClose" aria-label="Закрыть">×</button></div><div class="settings-group-label">Оформление</div><div class="setting-row"><div class="setting-copy"><div class="setting-name">Снег</div><div class="setting-description">Лёгкие анимированные частицы поверх интерфейса</div></div><button class="toggle" id="snowToggle" role="switch" aria-checked="false" aria-label="Включить снег"><span class="toggle-thumb"></span></button></div><div class="setting-row"><div class="setting-copy"><div class="setting-name">Сакура</div><div class="setting-description">Ярко-розовое оформление</div></div><button class="toggle" id="sakuraToggle" role="switch" aria-checked="false" aria-label="Включить оформление Сакура"><span class="toggle-thumb"></span></button></div><div class="setting-row"><div class="setting-copy"><div class="setting-name">Minecraft</div><div class="setting-description">Блочная тема, обои главного меню и пиксельный шрифт</div></div><button class="toggle" id="minecraftToggle" role="switch" aria-checked="false" aria-label="Включить тему Minecraft"><span class="toggle-thumb"></span></button></div><div class="minecraft-accent-picker" id="minecraftAccentPicker" aria-hidden="true"><div class="minecraft-accent-options"><button type="button" class="minecraft-accent-option green" data-minecraft-accent="green" aria-pressed="true"><span class="accent-swatch"></span><span>Зелёный</span><span class="accent-check">✓</span></button><button type="button" class="minecraft-accent-option pink" data-minecraft-accent="pink" aria-pressed="false"><span class="accent-swatch"></span><span>Нежно-розовый</span><span class="accent-check">✓</span></button></div></div></section></div>
+<div class="toast" id="toast"></div>
+<div class="error-backdrop" id="errorModal" aria-hidden="true"><section class="error-dialog" id="errorDialog" role="alertdialog" aria-modal="true" aria-labelledby="errorTitle"><div class="error-title" id="errorTitle">Ошибка подключения</div><div class="error-message" id="errorMessage"></div></section></div>
+
+<script>
+/* KerriPlay startup diagnostics: expose module and runtime failures on screen. */
+(function(){
+  function report(message){
+    try{
+      var box=document.getElementById("errorModal");
+      var text=document.getElementById("errorMessage");
+      if(box&&text){
+        text.textContent="Ошибка запуска KerriPlay:\n"+String(message||"Неизвестная ошибка").slice(0,1200);
+        box.classList.add("open");
+        box.setAttribute("aria-hidden","false");
+      }
+      console.error("[KerriPlay startup]",message);
+    }catch(_){}
+  }
+  window.addEventListener("error",function(event){
+    if(event.target&&event.target.tagName==="SCRIPT"){
+      report("Не удалось загрузить скрипт: "+(event.target.src||"inline module"));
+      return;
+    }
+    if(event.message) report(event.message+(event.filename?"\n"+event.filename+":"+event.lineno+":"+event.colno:""));
+  },true);
+  window.addEventListener("unhandledrejection",function(event){
+    var reason=event.reason;
+    report(reason&&(reason.stack||reason.message)||reason||"Отклонённая операция без описания");
+  });
+})();
+</script>
+<!-- KerriPlay PWA update check -->
+<script>
+(function(){
+  var BUILD="20261223-release3";
+  var busy=false;
+  async function checkUpdate(){
+    if(busy||!navigator.onLine)return;
+    busy=true;
+    try{
+      var response=await fetch("./version.json?check="+Date.now(),{cache:"no-store",credentials:"same-origin"});
+      if(!response.ok)return;
+      var data=await response.json();
+      var remote=String(data.version||"");
+      if(remote&&remote!==BUILD){
+        var key="kerriplay-reloaded-"+remote;
+        if(!sessionStorage.getItem(key)){
+          sessionStorage.setItem(key,"1");
+          var url=new URL(location.href);
+          url.searchParams.set("kp-refresh",remote);
+          location.replace(url.toString());
+        }
+      }
+    }catch(error){console.warn("[KerriPlay update check]",error)}
+    finally{busy=false}
+  }
+  checkUpdate();
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpdate()});
+  window.addEventListener("pageshow",checkUpdate);
+  setInterval(checkUpdate,45000);
+})();
+</script>
+<script type="module">
+import * as SB from "./supabase-client.js?v=20261224-room-broadcast-fast1";
+import { encryptGameMessage, decryptGameMessage } from "./social.js?v=20261224-nothing-redesign1";
+
+(()=>{
+const $=id=>document.getElementById(id);
+const connectionNotice=/соединени|connection|network|failed to fetch|load failed|offline/i;
+const muteConnectionNotice=node=>{const el=node?.nodeType===1?node:node?.parentElement;if(!el)return;const candidates=[el,...(el.querySelectorAll?el.querySelectorAll("*"):[])];for(const item of candidates){const value=(item.textContent||"").trim();if(!value||value.length>240||!connectionNotice.test(value))continue;if(item.id==="toast")item.classList.remove("show");else if(item.id==="errorMessage")$("errorModal")?.classList.remove("open");else if(item.closest?.("#toast"))item.closest("#toast").classList.remove("show");else if(item.closest?.("#errorModal"))item.closest("#errorModal").classList.remove("open");else if(item.childElementCount===0)item.remove()}};
+new MutationObserver(records=>records.forEach(record=>{if(record.type==="characterData")muteConnectionNotice(record.target);else record.addedNodes.forEach(muteConnectionNotice)})).observe(document.body,{subtree:true,childList:true,characterData:true});
+let roomRef=null,roomUnsub=null,roomLiveUnsub=null,presenceUnsub=null,gameChatUnsub=null,gameChatLiveUnsub=null,gameChatPeer=null,gameChatRoom=null,gamePeerUid=null,gameSelfUid=null,host=false,room='',board=Array(9).fill(''),turn='X',ended=false,connected=false,toastTimer,leaving=false,movePending=false,roomGeneration=0,guestGraceTimer=0;
+const motionOK=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let snowFrame=0,snowParticles=[],snowCtx=null,snowSync=null,snowOn=localStorage.getItem('kerri-snow')==='1',sakuraFrame=0,sakuraParticles=[],sakuraSync=null,sakuraOn=localStorage.getItem('kerri-sakura')==='1',minecraftOn=localStorage.getItem('kerri-minecraft')==='1',minecraftAccent=localStorage.getItem('kerri-minecraft-accent')==='pink'?'pink':'green',kineticTimer=0;
+if(minecraftOn){snowOn=false;sakuraOn=false;localStorage.setItem('kerri-snow','0');localStorage.setItem('kerri-sakura','0')}
+if(snowOn&&sakuraOn){sakuraOn=false;localStorage.setItem('kerri-sakura','0')}
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function toast(s){if(/соединени|connection|network|failed to fetch|load failed|offline/i.test(String(s||''))){console.warn('KerriPlay network notice suppressed:',s);return}$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3500)}
+function showError(message){if(/соединени|connection|network|failed to fetch|load failed|offline/i.test(String(message||''))){console.warn('KerriPlay connection dialog suppressed:',message);return}const dialog=$('errorDialog');if(dialog)dialog.querySelectorAll('button,.error-exit').forEach(button=>button.remove());$('errorMessage').textContent=String(message||'Неизвестная ошибка');$('errorModal').classList.add('open');$('errorModal').setAttribute('aria-hidden','false')}
+function closeError(){$('errorModal').classList.remove('open');$('errorModal').setAttribute('aria-hidden','true')}
+
+$('gameChatForm').addEventListener('submit',async e=>{e.preventDefault();const input=$('gameChatInput'),text=input.value.trim();if(!text||!room)return;const send=$('gameChatSend');send.disabled=true;let optimistic=null;try{if(!gameChatPeer||gameChatRoom!==room){const d=await SB.readGameRoom(room);gameChatPeer=host?d?.guest_uid:d?.host_uid;gameChatRoom=room}if(!gameChatPeer)throw new Error('Собеседник ещё не подключился.');const list=$('gameChatMessages');optimistic=document.createElement('div');optimistic.className='game-chat-message mine';optimistic.textContent=text;list.querySelector('.game-chat-empty')?.remove();list.append(optimistic);list.scrollTop=list.scrollHeight;const payload=await encryptGameMessage(room,gameChatPeer,text),saved=await SB.sendGameMessage(room,payload);optimistic.dataset.messageId=saved.id;SB.broadcastRoomLive(room,'game_message',{message:saved}).catch(error=>console.warn('Fast game chat broadcast:',error));input.value=''}catch(err){optimistic?.remove();toast('Не удалось отправить сообщение: '+SB.supabaseError(err))}finally{send.disabled=false;input.focus()}});
+
+function setToggle(el,on){el.setAttribute('aria-checked',String(!!on))}
+function openSettings(){$('settingsModal').classList.add('open');$('settingsModal').setAttribute('aria-hidden','false')}
+function closeSettings(){$('settingsModal').classList.remove('open');$('settingsModal').setAttribute('aria-hidden','true');window.__kerriSyncViewport?.()}
+function setupKinetic(){
+ const line=$('kineticLine');if(!line)return;
+ line.replaceChildren();
+ line.textContent='Играй вместе с друзьями';
+ line.style.display='flex';
+ line.style.alignItems='center';
+ line.style.justifyContent='center';
+ line.style.gap='.2em';
+ line.style.whiteSpace='nowrap';
+ line.style.padding='0 4px';
+ line.style.fontSize='clamp(17px,6vw,29px)';
+ return()=>{};
+}
+function initSnow(){
+ const canvas=$('snowCanvas');
+ if(snowSync){snowSync();return}
+ const ctx=canvas.getContext('2d',{alpha:true});snowCtx=ctx;
+ const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};
+ resize();window.addEventListener('resize',resize,{passive:true});
+ const count=innerWidth<600?34:58;
+ snowParticles=Array.from({length:count},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.7+Math.random()*1.8,v:.35+Math.random()*.7,drift:(Math.random()-.5)*.35,phase:Math.random()*6.28,alpha:.22+Math.random()*.48}));
+ const fadeDistance=150;
+ const draw=()=>{snowFrame=0;if(!snowOn||document.hidden)return;ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of snowParticles){
+   p.phase+=.008;p.y+=p.v;p.x+=p.drift+Math.sin(p.phase)*.18;
+   if(p.y>innerHeight+2){p.y=-5;p.x=Math.random()*innerWidth}
+   if(p.x<-5)p.x=innerWidth+5;if(p.x>innerWidth+5)p.x=-5;
+   const fade=Math.max(0,Math.min(1,(innerHeight-p.y)/fadeDistance));
+   const smoothFade=fade*fade*(3-2*fade);
+   if(smoothFade>0){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+(p.alpha*smoothFade)+')';ctx.fill()}
+  }
+  snowFrame=requestAnimationFrame(draw);
+ };
+ snowSync=()=>{canvas.classList.toggle('active',snowOn);if(snowOn&&!document.hidden&&!snowFrame)snowFrame=requestAnimationFrame(draw);else if(!snowOn&&snowFrame){cancelAnimationFrame(snowFrame);snowFrame=0;ctx.clearRect(0,0,innerWidth,innerHeight)}};
+ document.addEventListener('visibilitychange',snowSync);snowSync();
+}
+function syncThemeSettings(){
+ const key=minecraftOn?(minecraftAccent==='pink'?'mp':'mg'):sakuraOn?'s':'d',was=document.body.dataset.themeKey;
+ document.body.dataset.themeKey=key;
+ if(!was||was===key||document.getElementById('themeShow')||matchMedia('(prefers-reduced-motion: reduce)').matches){applyThemeSettings();return}
+ setToggle($('snowToggle'),snowOn);setToggle($('sakuraToggle'),sakuraOn);setToggle($('minecraftToggle'),minecraftOn);
+ const colors={d:['#6d5dfc','#0b0c14'],s:['#ff9dbb','#fff0f4'],mg:['#7cbf6a','#14281c'],mp:['#ee8aa6','#3a1824']}[key];
+ const x=window.__tapX??innerWidth/2,y=window.__tapY??innerHeight/2,at=` at ${x}px ${y}px)`;
+ const show=document.createElement('div');show.id='themeShow';show.style.cssText='position:fixed;inset:0;z-index:99990';
+ colors.forEach((c,i)=>{const l=document.createElement('div');l.style.cssText=`position:absolute;inset:0;background:${c}`;show.appendChild(l);l.animate({clipPath:['circle(0%'+at,'circle(160%'+at]},{duration:650,delay:i*90,easing:'cubic-bezier(.65,0,.35,1)',fill:'both'})});
+ document.body.appendChild(show);
+ show.animate([{filter:'blur(10px)'},{filter:'blur(0px)'}],{duration:740,fill:'forwards'});
+ setTimeout(()=>{applyThemeSettings();show.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(18px)'}],{duration:600,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>show.remove()},760);
+}
+function applyThemeSettings(){
+ const body=document.body;body.classList.add('theme-switching');
+ if(minecraftOn){snowOn=false;sakuraOn=false}
+ else if(sakuraOn)snowOn=false;
+ body.classList.toggle('sakura',!minecraftOn&&sakuraOn);
+ body.classList.toggle('minecraft',minecraftOn);
+ body.classList.toggle('mc-pink',minecraftOn&&minecraftAccent==='pink');
+ setToggle($('snowToggle'),snowOn);setToggle($('sakuraToggle'),sakuraOn);setToggle($('minecraftToggle'),minecraftOn);
+ $('snowToggle').disabled=sakuraOn||minecraftOn;
+ $('sakuraToggle').disabled=snowOn||minecraftOn;
+ $('minecraftToggle').disabled=snowOn||sakuraOn;
+ const picker=$('minecraftAccentPicker');
+ if(picker){picker.classList.toggle('open',minecraftOn);picker.setAttribute('aria-hidden',minecraftOn?'false':'true');picker.querySelectorAll('[data-minecraft-accent]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.minecraftAccent===minecraftAccent)))}
+ if(sakuraSync)sakuraSync();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>body.classList.remove('theme-switching')));
+}
+function updateSnow(on){if(on&&(sakuraOn||minecraftOn)){toast('Сначала выключите активную тему оформления');return}snowOn=!!on;localStorage.setItem('kerri-snow',snowOn?'1':'0');syncThemeSettings();if(snowSync)snowSync();else initSnow();}
+function updateSakura(on){if(on&&(snowOn||minecraftOn)){toast('Сначала выключите снег или другую тему');return}sakuraOn=!!on;localStorage.setItem('kerri-sakura',sakuraOn?'1':'0');syncThemeSettings();}
+$('settingsOpen').addEventListener('click',openSettings);$('settingsClose').addEventListener('click',closeSettings);
+$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings()});
+$('snowToggle').addEventListener('click',()=>updateSnow(!snowOn));$('sakuraToggle').addEventListener('click',()=>updateSakura(!sakuraOn));$('minecraftToggle').addEventListener('click',()=>{if(snowOn||sakuraOn){toast('Сначала выключите активную тему оформления');return}minecraftOn=!minecraftOn;localStorage.setItem('kerri-minecraft',minecraftOn?'1':'0');syncThemeSettings();if(snowSync)snowSync();});
+localStorage.removeItem('kerri-nothing-ui');document.querySelectorAll('[data-minecraft-accent]').forEach(button=>button.addEventListener('click',()=>{minecraftAccent=button.dataset.minecraftAccent==='pink'?'pink':'green';localStorage.setItem('kerri-minecraft-accent',minecraftAccent);syncThemeSettings()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+syncThemeSettings();if(document.fonts?.ready){document.fonts.ready.then(()=>{const body=document.body;void document.documentElement.offsetHeight;void body.offsetHeight;requestAnimationFrame(()=>{void body.offsetHeight})}).catch(()=>{})}document.fonts?.addEventListener?.("loadingdone",()=>{void document.documentElement.offsetHeight;void document.body.offsetHeight});initSnow();initSakura();if(motionOK)setupKinetic();
+function initSakura(){
+ const canvas=$('sakuraCanvas'),ctx=canvas.getContext('2d',{alpha:true});
+ const resize=()=>{
+  const dpr=Math.min(window.devicePixelRatio||1,1.25);
+  canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ };
+ resize();window.addEventListener('resize',resize,{passive:true});
+ const makePetal=()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight- innerHeight,
+  size:4.5+Math.random()*5.5,speed:.65+Math.random()*.8,drift:(Math.random()-.5)*.65,
+  phase:Math.random()*Math.PI*2,spin:(Math.random()-.5)*.035,angle:Math.random()*Math.PI*2,
+  alpha:.58+Math.random()*.35,hue:Math.random()<.25?340:330});
+ const count=innerWidth<600?19:29;
+ sakuraParticles=Array.from({length:count},makePetal);
+ const draw=()=>{
+  sakuraFrame=0;if(!sakuraOn||document.hidden)return;
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of sakuraParticles){
+   p.phase+=.018;p.angle+=p.spin;p.y+=p.speed;
+   p.x+=p.drift+Math.sin(p.phase)*.48;
+   if(p.y>innerHeight+24){p.y=-20-Math.random()*60;p.x=Math.random()*innerWidth}
+   if(p.x<-30)p.x=innerWidth+20;if(p.x>innerWidth+30)p.x=-20;
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+   ctx.globalAlpha=p.alpha;
+   const w=p.size,h=p.size*1.48;
+   const grad=ctx.createLinearGradient(-w/2,-h/2,w/2,h/2);
+   grad.addColorStop(0,'#fff0f4');grad.addColorStop(.48,'#ffc0cb');grad.addColorStop(1,'#f3a9ba');
+   ctx.fillStyle=grad;ctx.beginPath();
+   ctx.moveTo(0,h*.52);
+   ctx.bezierCurveTo(-w*.72,h*.05,-w*.62,-h*.48,0,-h*.5);
+   ctx.bezierCurveTo(w*.62,-h*.48,w*.72,h*.05,0,h*.52);
+   ctx.fill();
+   ctx.strokeStyle='rgba(255,250,252,.72)';ctx.lineWidth=.55;
+   ctx.beginPath();ctx.moveTo(0,h*.38);ctx.quadraticCurveTo(w*.08,0,0,-h*.4);ctx.stroke();
+   ctx.restore();
+  }
+  sakuraFrame=requestAnimationFrame(draw);
+ };
+ sakuraSync=()=>{
+  canvas.style.opacity=sakuraOn?'1':'0';
+  if(sakuraOn&&!document.hidden&&!sakuraFrame)sakuraFrame=requestAnimationFrame(draw);
+  else if(!sakuraOn&&sakuraFrame){cancelAnimationFrame(sakuraFrame);sakuraFrame=0;ctx.clearRect(0,0,innerWidth,innerHeight)}
+ };
+ document.addEventListener('visibilitychange',sakuraSync);sakuraSync();
+}
+function setScreenMode(mode){
+ const inGame=mode==='game';
+ document.body.classList.toggle('game-active',inGame);
+ const lobby=$('lobby'),game=$('game');
+ // Explicitly synchronize inert attributes as well as the DOM properties.
+ // This avoids stale inert state on iOS Safari after returning to the lobby.
+ if(inGame){lobby.inert=true;lobby.setAttribute('inert','');game.inert=false;game.removeAttribute('inert')}
+ else{game.inert=true;game.setAttribute('inert','');lobby.inert=false;lobby.removeAttribute('inert')}
+ lobby.setAttribute('aria-hidden',String(inGame));
+ game.setAttribute('aria-hidden',String(!inGame));
+ lobby.style.pointerEvents=inGame?'none':'auto';
+ game.style.pointerEvents=inGame?'auto':'none';
+}
+function showGame(){setScreenMode('game');$('lobby').style.display='none';$('game').hidden=false;$('game').style.display='block';$('game').classList.remove('leaving');$('game').classList.add('show');$('roomCode').textContent=room;$('roomCode').setAttribute('data-shine',room);$('waitingCode').textContent=room;$('waitingCode').setAttribute('data-shine',room);$('waitingRoom').classList.toggle('show',!connected);$('gameContent').classList.toggle('hidden',!connected);render() }
+let boardCells=[],renderedMarks=Array(9).fill(null),winOverlay=null,renderedWin='',gameWasConnected=false,disconnectAnimationTimer=0;
+function ensureBoard(){
+ if(boardCells.length)return;
+ const boardEl=$('board'),fragment=document.createDocumentFragment();
+ for(let i=0;i<9;i++){
+  const cell=document.createElement('button');
+  cell.type='button';cell.className='cell';cell.dataset.index=String(i);
+  cell.addEventListener('click',()=>move(i));
+  boardCells.push(cell);fragment.appendChild(cell);
+ }
+ boardEl.appendChild(fragment);
+}
+function render(){
+ const gameContent=$('gameContent'),waitingRoom=$('waitingRoom');
+ clearTimeout(disconnectAnimationTimer);
+ if(connected){gameWasConnected=true;gameContent.classList.remove('hidden','opponent-left');waitingRoom.classList.remove('show')}
+ else{waitingRoom.classList.add('show');if(gameWasConnected&&!gameContent.classList.contains('hidden')){gameContent.classList.add('opponent-left');disconnectAnimationTimer=setTimeout(()=>gameContent.classList.add('hidden'),720)}else gameContent.classList.add('hidden')}
+
+ const winner=wins.find(line=>board[line[0]]&&board[line[0]]===board[line[1]]&&board[line[1]]===board[line[2]]);
+ const draw=!winner&&board.every(Boolean);ended=!!winner||draw;
+ $('status').textContent=!connected?'Ожидание второго игрока…':winner?(winner[0]===(host?'X':'O')?'Вы победили':'Победил друг'):draw?'Ничья':(turn===(host?'X':'O')?'Ваш ход':'Ход друга');
+ $('playerX').classList.toggle('active',connected&&!ended&&turn==='X');$('playerO').classList.toggle('active',connected&&!ended&&turn==='O');
+ $('rematchBtn').disabled=!connected||!ended;
+ ensureBoard();
+ board.forEach((v,i)=>{
+  const cell=boardCells[i],previous=renderedMarks[i];
+  if(previous!==v){
+   cell.textContent=v;
+   cell.className='cell'+(v?' '+v.toLowerCase()+' marked':'');
+   renderedMarks[i]=v;
+  }
+  cell.disabled=!connected||ended||movePending||!!v||turn!==(host?'X':'O');
+ });
+ const winKey=winner?winner.join('-')+'-'+board[winner[0]]:'';
+ if(winKey!==renderedWin){
+  if(winOverlay){winOverlay.remove();winOverlay=null}
+  renderedWin=winKey;
+  if(winner){
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('class','win-strike');svg.setAttribute('viewBox','0 0 300 300');svg.setAttribute('preserveAspectRatio','none');
+   const first=winner[0],last=winner[2];
+   const cx1=(first%3)*100+50,cy1=Math.floor(first/3)*100+50;
+   const cx2=(last%3)*100+50,cy2=Math.floor(last/3)*100+50;
+   const dx=cx2-cx1,dy=cy2-cy1,length=Math.hypot(dx,dy)||1,extension=34;
+   const x1=cx1-dx/length*extension,y1=cy1-dy/length*extension;
+   const x2=cx2+dx/length*extension,y2=cy2+dy/length*extension;
+   const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+   line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);
+   line.setAttribute('pathLength','1');svg.appendChild(line);$('board').appendChild(svg);winOverlay=svg;
+  }
+ }
+}
+function syncGameChat(d){
+ const panel=$('gameChat');if(!panel)return;
+ const peer=host?d?.guest_uid:d?.host_uid;
+ if(!connected||!peer){panel.classList.remove('active');gameChatPeer=null;gameChatRoom=null;if(gameChatUnsub){gameChatUnsub();gameChatUnsub=null}if(gameChatLiveUnsub){gameChatLiveUnsub();gameChatLiveUnsub=null}return}
+ if(gameChatPeer===peer&&gameChatRoom===room&&gameChatUnsub&&gameChatLiveUnsub){panel.classList.add('active');return}
+ if(gameChatUnsub){gameChatUnsub();gameChatUnsub=null}if(gameChatLiveUnsub){gameChatLiveUnsub();gameChatLiveUnsub=null}
+ gameChatPeer=peer;gameChatRoom=room;panel.classList.add('active');
+ const list=$('gameChatMessages'),seen=new Set();let userId=null,refreshBusy=false;
+ const append=async m=>{if(!m?.id||seen.has(m.id)||!list)return;seen.add(m.id);const el=document.createElement('div');el.className='game-chat-message'+(m.sender_uid===userId?' mine':'');el.dataset.messageId=m.id;try{el.textContent=await decryptGameMessage(room,peer,m.payload)}catch(e){el.textContent='Не удалось расшифровать'}if(!list.isConnected||gameChatRoom!==room)return;list.querySelector('.game-chat-empty')?.remove();list.append(el);list.scrollTop=list.scrollHeight};
+ const refresh=async()=>{if(refreshBusy||gameChatRoom!==room)return;refreshBusy=true;try{const [rows,user]=await Promise.all([SB.listGameMessages(room,80),SB.currentUser()]);userId=user?.id;for(const m of rows)await append(m);if(!rows.length&&!list.children.length)list.innerHTML='<div class="game-chat-empty">Начните общение</div>'}catch(e){console.warn('Game chat:',e);toast('Не удалось загрузить чат комнаты')}finally{refreshBusy=false}};
+ refresh();gameChatLiveUnsub=SB.subscribeRoomLive(room,(event,payload)=>{if(event==='game_message'&&payload?.message?.sender_uid===peer)append(payload.message)});gameChatUnsub=SB.subscribeToTable('game_messages','room_code=eq.'+room,p=>{if(p.eventType==='INSERT'&&p.new){append(p.new);return}if(p.eventType==='DELETE'&&p.old?.id){seen.delete(p.old.id);list.querySelector('[data-message-id="'+p.old.id+'"]')?.remove()}});
+}
+function listenRoom(){
+ if(roomUnsub)roomUnsub();if(roomLiveUnsub)roomLiveUnsub();if(presenceUnsub)presenceUnsub();
+ const refresh=async row=>{try{const d=row||await SB.readGameRoom(room);if(!d){if(!leaving)toast("Комната закрыта");return}gameSelfUid=host?d.host_uid:d.guest_uid;gamePeerUid=host?d.guest_uid:d.host_uid;board=Array.isArray(d.board)&&d.board.length===9?d.board:Array(9).fill("");turn=d.turn==="O"?"O":"X";const presence=window.__kerriPresence||{hostConnected:false,guestConnected:false};connected=host?!!presence.guestConnected:!!presence.hostConnected;if(host&&d.guest_uid&&!presence.guestConnected){clearTimeout(guestGraceTimer);guestGraceTimer=setTimeout(async()=>{try{const latest=await SB.readGameRoom(room);if(latest?.guest_uid&&!window.__kerriPresence?.guestConnected)await SB.releaseGuestSlot(room)}catch(e){console.warn("Guest slot cleanup:",e)}},12000)}else if(presence.guestConnected)clearTimeout(guestGraceTimer);render();syncGameChat(d)}catch(e){if(!leaving)toast("Ошибка комнаты: "+SB.supabaseError(e))}};
+ window.__kerriPresence={hostConnected:false,guestConnected:false};
+ roomUnsub=SB.subscribeToTable("game_rooms","room_code=eq."+room,p=>{if(p.eventType==="DELETE"){if(!leaving)toast("Комната закрыта");return}refresh(p.new)});
+ roomLiveUnsub=SB.subscribeRoomLive(room,(event,payload)=>{if(event==="game_move"&&payload?.sender_uid===gamePeerUid&&payload.room?.board)refresh(payload.room)});
+ SB.subscribeRoomPresence(room,host?"host":"guest",presence=>{window.__kerriPresence=presence;refresh()}).then(unsub=>{presenceUnsub=unsub;if(leaving&&presenceUnsub){presenceUnsub();presenceUnsub=null}}).catch(e=>toast(SB.supabaseError(e)));
+ refresh();
+}
+function findTacticalMove(mark){for(const line of wins){const cells=line.map(i=>board[i]);if(cells.filter(v=>v===mark).length===2&&cells.includes(''))return line[cells.indexOf('')]}return -1}
+async function move(i){
+ if(!connected||ended||movePending||board[i]||turn!==(host?"X":"O")||!roomRef)return;
+ const previousBoard=board.slice(),previousTurn=turn,next=board.slice();next[i]=turn;
+ const nextTurn=turn==="X"?"O":"X",finished=wins.some(line=>next[line[0]]&&next[line[0]]===next[line[1]]&&next[line[1]]===next[line[2]])||next.every(Boolean);
+ board=next;turn=nextTurn;movePending=true;render();
+ try{const saved=await SB.updateGameRoom(room,{board:next,turn:nextTurn,status:finished?"finished":"playing"});
+ SB.broadcastRoomLive(room,"game_move",{sender_uid:gameSelfUid,room:saved}).catch(e=>console.warn("Fast game move broadcast:",e));
+ if(finished){try{await SB.recordGameResult(room,next)}catch(saveError){console.warn("KerriPlay game result:",saveError);toast("Партия завершена, статистика синхронизируется")}}}
+ catch(e){board=previousBoard;turn=previousTurn;render();toast("Не удалось отправить ход: "+SB.supabaseError(e))}
+ finally{movePending=false;render()}
+}
+async function reset(){
+ if(!connected||!ended)return;const empty=Array(9).fill("");board=empty;turn="X";movePending=false;renderedMarks=Array(9).fill(null);renderedWin="";boardCells.forEach(cell=>{cell.textContent="";cell.className="cell";cell.disabled=false});if(winOverlay){winOverlay.remove();winOverlay=null}render();if(!roomRef)return;try{const saved=await SB.updateGameRoom(room,{board:empty,turn:"X",status:"playing",round_id:crypto.randomUUID()});SB.broadcastRoomLive(room,"game_move",{sender_uid:gameSelfUid,room:saved}).catch(e=>console.warn("Fast rematch broadcast:",e))}catch(e){toast("Не удалось начать реванш: "+SB.supabaseError(e))}
+}
+async function createRoom(){
+ if(leaving||$("createBtn").disabled)return;
+ const user=await SB.currentUser().catch(()=>null);if(!user){toast("Для игры онлайн войдите или создайте аккаунт.");$("accountOpen")?.click();return}
+ const generation=++roomGeneration;$("createBtn").disabled=true;$("createBtn").textContent="Создаём комнату…";
+ try{
+  let created=null;
+  for(let i=0;i<10&&!created;i++){const code=Array.from({length:6},()=> "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");try{created=await SB.createGameRoom(code,Array(9).fill(""));room=code}catch(e){if(!/duplicate|unique/i.test(String(e.message||"")))throw e}}
+  if(!created)throw new Error("Не удалось подобрать свободный код.");
+  if(generation!==roomGeneration||leaving){await SB.leaveGameRoom(room);return}
+  roomRef=room;host=true;connected=false;board=Array(9).fill("");turn="X";renderedMarks=Array(9).fill(null);renderedWin="";if(winOverlay){winOverlay.remove();winOverlay=null}
+  listenRoom();showGame();$("status").textContent="Отправьте короткий код другу и дождитесь подключения";$("rematchBtn").disabled=true;
+ }catch(e){if(generation===roomGeneration&&!leaving){showError("Не удалось создать комнату: "+SB.supabaseError(e));$("createBtn").disabled=false;$("createBtn").textContent="Создать игру"}}
+}
+async function joinRoom(){
+ const id=$("roomInput").value.trim().toUpperCase();if(!id){toast("Введите код комнаты");return}if(id.length!==6){toast("Код комнаты должен содержать 6 символов");return}
+ const user=await SB.currentUser().catch(()=>null);if(!user){toast("Для игры онлайн войдите или создайте аккаунт.");$("accountOpen")?.click();return}
+ $("joinBtn").disabled=true;$("joinBtn").textContent="Подключаемся…";
+ try{const joined=await SB.joinGameRoom(id);room=id;roomRef=id;host=false;connected=false;leaving=false;board=Array.isArray(joined.board)?joined.board:Array(9).fill("");turn=joined.turn==="O"?"O":"X";listenRoom();showGame();toast("Вы подключились к комнате")}
+ catch(e){showError("Не удалось войти: "+SB.supabaseError(e));$("joinBtn").disabled=false;$("joinBtn").textContent="Войти в игру"}
+}
+$('createBtn').onclick=createRoom;
+$('showJoinBtn').onclick=()=>{const opening=!$('joinBox').classList.contains('show');$('joinBox').classList.toggle('show',opening);$('joinBox').inert=!opening;$('joinBox').setAttribute('aria-hidden',String(!opening));if(opening)setTimeout(()=>$('roomInput').focus(),260)};
+$('pasteBtn').onclick=async()=>{try{if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('clipboard unavailable');const value=(await navigator.clipboard.readText()).trim();if(!value){toast('Буфер обмена пуст');return}$('roomInput').value=value;$('roomInput').focus();$('roomInput').scrollLeft=$('roomInput').scrollWidth;toast('Код вставлен')}catch(e){toast('Разрешите доступ к буферу или вставьте код вручную');$('roomInput').focus()}};
+$('joinBtn').onclick=joinRoom;
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(room);toast('Код скопирован')}catch(e){toast('Код комнаты: '+room)}};$('waitingCopy').onclick=async()=>{try{await navigator.clipboard.writeText(room);toast('Код скопирован')}catch(e){toast('Код комнаты: '+room)}};$('waitingExit').onclick=()=>$('leaveBtn').click();
+$('rematchBtn').onclick=reset;
+$('leaveBtn').onclick=async()=>{
+ if(leaving)return;leaving=true;clearTimeout(guestGraceTimer);roomGeneration++;
+ const oldRoom=room,oldHost=host,oldUnsub=roomUnsub,oldPresence=presenceUnsub;
+ roomUnsub=null;presenceUnsub=null;if(oldUnsub)oldUnsub();if(oldPresence)oldPresence();if(gameChatUnsub)gameChatUnsub();gameChatUnsub=null;if(gameChatLiveUnsub)gameChatLiveUnsub();gameChatLiveUnsub=null;if(roomLiveUnsub)roomLiveUnsub();roomLiveUnsub=null;gameChatPeer=null;gameChatRoom=null;gamePeerUid=null;gameSelfUid=null;
+ roomRef=null;connected=false;host=false;room='';board=Array(9).fill('');turn='X';renderedMarks=Array(9).fill(null);renderedWin='';
+ if(winOverlay){winOverlay.remove();winOverlay=null}
+ $('leaveBtn').disabled=true;$('lobby').style.display='';$('lobby').classList.add('screen-entering');$('game').classList.add('leaving');setScreenMode('lobby');$('game').hidden=true;$('game').style.display='none';
+ $('createBtn').disabled=false;$('createBtn').removeAttribute('disabled');$('createBtn').style.pointerEvents='auto';
+ const cleanup=(async()=>{if(oldRoom)await SB.leaveGameRoom(oldRoom)})().catch(e=>console.warn('Room cleanup:',e));
+ $('joinBtn').disabled=false;$('joinBtn').textContent='Войти в игру';$('joinBox').classList.remove('show');$('joinBox').inert=true;$('joinBox').setAttribute('aria-hidden','true');
+ setTimeout(()=>{$('game').classList.remove('show','leaving');$('lobby').classList.remove('screen-entering');$('lobby').style.willChange='';$('game').style.willChange='';leaving=false;$('createBtn').disabled=false;$('createBtn').textContent='Создать игру';$('leaveBtn').disabled=false},700);
+};
+})();
+</script>
+<script type="module" src="./social.js?v=20261224-nothing-redesign1"></script>
+
+<script>
+/* Re-measure the iOS PWA viewport after Safari finishes its launch and layout animations. */
+(function(){
+ const root=document.documentElement;
+ let syncTimers=[];
+ const syncViewport=()=>{
+  const vv=window.visualViewport;
+  const height=vv?.height||window.innerHeight;
+  if(height>0)root.style.setProperty('--kerri-viewport-height',Math.round(height)+'px');
+  root.style.setProperty('--kerri-viewport-offset-top',Math.round(vv?.offsetTop||0)+'px');
+ };
+ const scheduleViewportSync=()=>{
+  syncTimers.forEach(clearTimeout);
+  syncTimers=[];
+  syncViewport();
+  requestAnimationFrame(()=>requestAnimationFrame(syncViewport));
+  [100,300,650,1100,1600,2200].forEach(delay=>syncTimers.push(setTimeout(syncViewport,delay)));
+ };
+ window.__kerriSyncViewport=scheduleViewportSync;
+ scheduleViewportSync();
+ window.addEventListener('load',scheduleViewportSync,{passive:true});
+ window.addEventListener('resize',scheduleViewportSync,{passive:true});
+ window.addEventListener('scroll',syncViewport,{passive:true});
+ window.addEventListener('orientationchange',()=>setTimeout(scheduleViewportSync,180),{passive:true});
+ window.addEventListener('pageshow',scheduleViewportSync);
+ window.addEventListener('focus',scheduleViewportSync);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleViewportSync()});
+ window.visualViewport?.addEventListener('resize',scheduleViewportSync,{passive:true});
+ window.visualViewport?.addEventListener('scroll',syncViewport,{passive:true});
+ const bodyObserver=new MutationObserver(records=>{
+  if(records.some(record=>record.attributeName==='class'))scheduleViewportSync();
+ });
+ bodyObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
+ const join=document.getElementById('joinBox');
+ if(join){
+  join.addEventListener('transitionend',event=>{
+   if(event.propertyName==='max-height'||event.propertyName==='transform')scheduleViewportSync();
+  });
+ }
+ if(document.fonts?.ready)document.fonts.ready.then(scheduleViewportSync).catch(()=>{});
+})();
+</script>
+
+<script>
+/* KerriPlay PWA updater: bypass HTTP cache, activate new worker and reload old clients once. */
+(function(){
+ if(!("serviceWorker" in navigator))return;
+ const workerUrl="./service-worker.js?v=20261224-pwa-refresh1";
+ let hadController=!!navigator.serviceWorker.controller;
+ let reloading=false;
+ navigator.serviceWorker.addEventListener("controllerchange",function(){
+  if(!hadController||reloading)return;
+  reloading=true;
+  location.reload();
+ });
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register(workerUrl,{scope:"./",updateViaCache:"none"})
+   .then(function(registration){
+    registration.update().catch(function(){});
+    document.addEventListener("visibilitychange",function(){
+     if(!document.hidden)registration.update().catch(function(){});
+    });
+   })
+   .catch(function(error){console.warn("KerriPlay PWA update:",error)});
+ });
+})();
+</script>
+
+<script id="motion-script">
+(()=>{
+const doc=document,intro=doc.getElementById('intro'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const drop=()=>intro.remove();setTimeout(drop,calm?0:4300);
+doc.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b){const r=b.getBoundingClientRect();window.__tapX=r.left+r.width/2;window.__tapY=r.top+r.height/2}},true);
+if(calm)return;
+const ease='cubic-bezier(.16,1,.3,1)';
+const enter=(sel,delay=0,step=110)=>doc.querySelectorAll(sel).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(26px) scale(.95)',filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:1200,delay:delay+i*step,easing:ease,fill:'backwards'}));
+enter('.hero-logo,.hero .eyebrow,.hero p,#lobby,.below-panel',3300,160);
+enter('#lobby .actions>*',3700,140);
+intro.addEventListener('click',()=>{drop();doc.getAnimations().forEach(a=>{if(a.effect?.getTiming().delay>=3000)a.finish()})});
+const shown=el=>el.getClientRects().length>0;
+const screens=[['#lobby .actions','#lobby .actions>*'],['#game','#game>*'],['#waitingRoom','#waitingRoom>*'],['#board','#board>*',35]].map(([root,kids,step])=>({el:doc.querySelector(root),kids,step,on:false})).filter(o=>o.el);
+screens.forEach(o=>o.on=shown(o.el));
+const overlays=[...doc.querySelectorAll('#settingsModal,.error-backdrop')].map(el=>({el,on:false}));
+let queued=false;
+const check=()=>{queued=false;
+ screens.forEach(o=>{const v=shown(o.el);if(v&&!o.on){if(o.step)doc.querySelectorAll(o.kids).forEach((c,i)=>c.animate([{opacity:0,transform:'perspective(600px) rotateX(-95deg) scale(.7)',filter:'blur(7px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:1100,delay:150+(i%3+Math.floor(i/3))*140,easing:ease,fill:'backwards'}));else enter(o.kids,80)}o.on=v});
+ overlays.forEach(o=>{const v=o.el.classList.contains('open');if(v&&!o.on&&o.el.firstElementChild){const id=o.el.firstElementChild;id.querySelectorAll(':scope>*').forEach((c,i)=>c.animate([{opacity:0,transform:'perspective(700px) translateX(60px) rotateY(-35deg)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:1000,delay:180+i*110,easing:ease,fill:'backwards'}))}o.on=v});
+};
+new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(check)}}).observe(doc.body,{subtree:true,attributes:true,attributeFilter:['class','style','hidden']});
+const visible=el=>{if(!el.isConnected||!shown(el))return false;const c=getComputedStyle(el);return c.visibility!=='hidden'&&+c.opacity>.05};
+const leave=(el,copy,rect,tops)=>{
+ const game=el.id==='game';
+ copy.classList.add('ghost');[copy,...copy.querySelectorAll('[id]')].forEach(n=>n.removeAttribute('id'));
+ if(game)Object.assign(copy.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',margin:'0',zIndex:'18'});
+ doc.body.appendChild(copy);[copy,...copy.querySelectorAll('*')].forEach((n,i)=>{if(tops[i])n.scrollTop=tops[i]});
+ const opts={duration:850,easing:'cubic-bezier(.55,0,.2,1)',fill:'forwards'},part=game?copy:copy.firstElementChild;
+ part?.animate([{transform:'none',filter:'blur(0px)'},{transform:`translateY(${game?70:100}px) scale(.9)`,filter:'blur(13px)'}],opts);
+ copy.animate([{opacity:1},{opacity:0}],opts).onfinish=()=>copy.remove();
+};
+doc.addEventListener('click',()=>{
+ doc.querySelectorAll('#game').forEach(el=>{
+  if(!visible(el))return;
+  const copy=el.cloneNode(true),rect=el.getBoundingClientRect(),tops=[el,...el.querySelectorAll('*')].map(n=>n.scrollTop),wasOpen=el.classList.contains('open');
+  const watch=new MutationObserver(()=>{if(!el.isConnected||el.hidden||!shown(el)||el.style.visibility==='hidden'||(wasOpen&&!el.classList.contains('open'))){stop();leave(el,copy,rect,tops)}});
+  const stop=()=>watch.disconnect();
+  watch.observe(doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden']});
+  setTimeout(stop,700);
+ });
+},true);
+const board=doc.getElementById('board'),marks=new WeakMap();
+if(board)new MutationObserver(()=>[...board.children].forEach(c=>{const t=c.textContent.trim();if(t&&marks.get(c)!==t)c.animate([{translate:'0 -28px',scale:'1.7',filter:'blur(8px)'},{translate:'0 3px',scale:'.9',filter:'blur(0px)',offset:.65},{translate:'0 0',scale:'1',filter:'blur(0px)'}],{duration:850,easing:'ease-out'});marks.set(c,t)})).observe(board,{subtree:true,childList:true,characterData:true});
+doc.addEventListener('pointerdown',e=>{
+ const b=e.target.closest?.('button');if(!b||b.disabled||b.closest('.social-overlay,.social-sheet'))return;
+ if(b.classList.contains('toggle'))b.firstElementChild?.animate({filter:['blur(0px)','blur(2px)','blur(0px)']},{duration:850,easing:'ease-in-out'});else b.animate({scale:['1','.94','1.025','1'],filter:['blur(0px)','blur(1.5px)','blur(.5px)','blur(0px)']},{duration:700,easing:'ease-out'});
+ const d=doc.createElement('div');d.style.cssText=`position:fixed;left:${e.clientX-30}px;top:${e.clientY-30}px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),rgba(160,170,200,.18) 50%,transparent 70%);pointer-events:none;z-index:99998`;
+ doc.body.appendChild(d);d.animate({transform:['scale(.2)','scale(2.8)'],opacity:[1,0]},{duration:950,easing:ease,fill:'forwards'}).onfinish=()=>d.remove();
+},{passive:true});
+})();
+</script>
+</body>
+</html>
