@@ -538,7 +538,7 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
 </script>
 <script type="module">
 import * as SB from "./supabase-client.js?v=20261226-avatar-frame1";
-import { encryptGameMessage, decryptGameMessage } from "./social.js?v=20261226-exit-anim1";
+import { encryptGameMessage, decryptGameMessage } from "./social.js?v=20261226-frames-anim2";
 
 (()=>{
 const $=id=>document.getElementById(id);
@@ -944,7 +944,9 @@ const msg=(el,delay)=>el.animate([{opacity:0,filter:'blur(24px)',scale:'.6',tran
 const ITEMS='.soc-bubble,[class*="message"]:not([class*="messages"]),.soc-row,.soc-profile-card,.soc-avatar-preview,.soc-tab,.soc-input,.soc-btn,.soc-small';
 let done=new WeakSet(),prev=new Set();const recent=new Map();
 const reset=()=>{done=new WeakSet();prev=new Set();recent.clear()};
+let view=false;
 const social=()=>{const sheet=$$('.social-overlay.open .social-sheet').pop();if(!sheet)return;
+ const inChat=!!sheet.querySelector('#messages');if(inChat!==view){view=inChat;reset()}
  const now=performance.now(),count={},cur=new Set();let n=0;
  $$(ITEMS,sheet).forEach(el=>{if(el.parentElement.closest(ITEMS))return;
   const sig=el.className.replace(/ ?(soc-new-message|is-loaded|kf-host|active)/g,'')+'|'+el.textContent.trim().slice(0,90),key=sig+(count[sig]=(count[sig]||0)+1);
