@@ -709,6 +709,9 @@ body.minecraft:not(.mc-pink) #settingsClose,body.minecraft:not(.mc-pink) #accoun
 #chatsModal #messages .soc-bubble.soc-pressing{box-shadow:0 6px 16px #0004}
 #chatPeerAvatar,#chatPeerName,#chatPeerUsername{cursor:pointer}
 @media (max-width:650px){#chatsModal .social-sheet{width:100%!important;max-width:none!important;height:100%!important;max-height:100%!important;margin:0!important;border:0!important;border-radius:0!important;padding-top:calc(env(safe-area-inset-top) + 16px)!important}}
+ #chatsModal .social-sheet{box-sizing:border-box!important;min-height:0!important}
+ #chatsModal .soc-messages-exit:not([hidden]){display:flex!important;flex:0 0 46px!important;min-height:46px!important;margin:10px 0 max(10px,env(safe-area-inset-bottom))!important;position:relative!important;z-index:30!important;visibility:visible!important;opacity:1!important}
+ #chatsModal .soc-messages-exit[hidden]{display:none!important}
 </style>`);
  /* Нажатие на собеседника открывает его профиль */
  document.addEventListener('click',e=>{
