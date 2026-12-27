@@ -459,7 +459,6 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
  .app:not(:has(#game.show)) .actions{gap:8px}
  .app:not(:has(#game.show)) .btn{min-height:46px;padding:11px 14px}
  .app:not(:has(#game.show)) .account-entry{min-height:44px;padding:10px 20px}
- .app:not(:has(#game.show)) #lobby .actions #settingsOpen{width:100%;min-height:46px;padding:11px 14px;display:flex;align-items:center;justify-content:center;line-height:1.2}
  .app:not(:has(#game.show))>.below-panel{display:none!important}
  .app:has(#game.show){width:100%;max-width:none;display:block;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 14px)}
  .app:has(#game.show)>.hero,.app:has(#game.show)>header,.app:has(#game.show)>.below-panel{display:none!important}
@@ -494,7 +493,10 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
 @keyframes kpLandscapeGameEnter{0%{opacity:0;transform:translate3d(22px,0,0) scale(.975);filter:blur(14px)}65%{opacity:1;filter:blur(2px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
 @keyframes kpLandscapeLobbyEnter{0%{opacity:0;transform:translate3d(-18px,0,0) scale(.985);filter:blur(12px)}60%{opacity:1;filter:blur(2px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
 @keyframes kpOrientationSoftChange{0%{opacity:.82;filter:blur(12px);transform:scale(.992)}55%{opacity:1;filter:blur(3px)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
-.app.kp-orientation-changing{animation:kpOrientationSoftChange 1.05s cubic-bezier(.22,1,.36,1) both;transform-origin:center center}
+@keyframes kpLandscapeGameExit{0%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}100%{opacity:0;transform:translate3d(12px,0,0) scale(.972);filter:blur(20px)}}
+@keyframes kpLandscapeLobbyReturn{0%{opacity:0;transform:translate3d(-12px,0,0) scale(.985);filter:blur(18px)}58%{opacity:.9;filter:blur(5px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@media (orientation:landscape) and (min-width:640px) and (max-height:620px){#game.show.leaving{animation:kpLandscapeGameExit 1.42s cubic-bezier(.22,1,.36,1) both!important;pointer-events:none!important}#lobby.screen-entering{animation:kpLandscapeLobbyReturn 1.42s cubic-bezier(.22,1,.36,1) .06s both!important}}
+.app.kp-orientation-changing{animation:kpOrientationSoftChange 1.6s cubic-bezier(.22,1,.36,1) both;transform-origin:center center;will-change:opacity,filter,transform}
 @media(prefers-reduced-motion:reduce){#game.show:not(.leaving),#game.leaving,#lobby.screen-entering,.app.kp-orientation-changing{animation:none!important}}
 </style>
 </head>
@@ -530,7 +532,7 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
 <div class="below-panel"><button class="settings-text" id="chatsOpen" type="button">Сообщения</button><button class="settings-text" id="settingsOpen" type="button">Настройки</button></div>
 
 <script id="kp-landscape-settings-placement">
-(()=>{const settings=document.getElementById("settingsOpen"),actions=document.querySelector("#lobby .actions"),join=document.getElementById("showJoinBtn"),below=document.querySelector(".below-panel"),app=document.querySelector(".app");if(!settings||!actions||!join||!below||!app)return;const mq=window.matchMedia("(orientation:landscape) and (min-width:640px) and (max-height:620px)");let orientationTimer=0;const place=()=>{if(mq.matches){if(settings.parentElement!==actions)actions.insertBefore(settings,join);settings.classList.remove("settings-text");settings.classList.add("btn")}else{if(settings.parentElement!==below)below.appendChild(settings);settings.classList.remove("btn");settings.classList.add("settings-text")}};const animateOrientation=()=>{app.classList.remove("kp-orientation-changing");void app.offsetWidth;app.classList.add("kp-orientation-changing");clearTimeout(orientationTimer);orientationTimer=setTimeout(()=>app.classList.remove("kp-orientation-changing"),1150)};place();mq.addEventListener?.("change",()=>{place();animateOrientation()});window.addEventListener("resize",place,{passive:true});})();
+(()=>{const settings=document.getElementById("settingsOpen"),actions=document.querySelector("#lobby .actions"),join=document.getElementById("showJoinBtn"),below=document.querySelector(".below-panel"),app=document.querySelector(".app");if(!settings||!actions||!join||!below||!app)return;const mq=window.matchMedia("(orientation:landscape) and (min-width:640px) and (max-height:620px)");let orientationTimer=0;const place=()=>{if(mq.matches){if(settings.parentElement!==actions)actions.insertBefore(settings,join);settings.className="btn"}else{if(settings.parentElement!==below)below.appendChild(settings);settings.className="settings-text"}};const animateOrientation=()=>{app.classList.remove("kp-orientation-changing");void app.offsetWidth;app.classList.add("kp-orientation-changing");clearTimeout(orientationTimer);orientationTimer=setTimeout(()=>app.classList.remove("kp-orientation-changing"),1700)};place();mq.addEventListener?.("change",()=>{place();animateOrientation()});window.addEventListener("resize",place,{passive:true});})();
 </script>
 </main>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
@@ -570,7 +572,7 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
 <!-- KerriPlay PWA update check -->
 <script>
 (function(){
-  var BUILD="20261227-landscape-motion3";
+  var BUILD="20261227-landscape-motion4";
   var busy=false;
   async function checkUpdate(){
     if(busy||!navigator.onLine)return;
@@ -910,11 +912,11 @@ $('leaveBtn').onclick=async()=>{
  roomUnsub=null;presenceUnsub=null;if(oldUnsub)oldUnsub();if(oldPresence)oldPresence();if(gameChatUnsub)gameChatUnsub();gameChatUnsub=null;if(gameChatLiveUnsub)gameChatLiveUnsub();gameChatLiveUnsub=null;if(roomLiveUnsub)roomLiveUnsub();roomLiveUnsub=null;gameChatPeer=null;gameChatRoom=null;gamePeerUid=null;gameSelfUid=null;
  roomRef=null;connected=false;host=false;room='';board=Array(9).fill('');turn='X';renderedMarks=Array(9).fill(null);renderedWin='';
  if(winOverlay){winOverlay.remove();winOverlay=null}
- $('leaveBtn').disabled=true;const landscapeExit=window.matchMedia("(orientation:landscape) and (min-width:640px) and (max-height:620px)").matches;$('lobby').style.display='';if(landscapeExit){$('lobby').classList.remove('screen-entering');$('game').hidden=false;$('game').style.display='block';$('game').classList.remove('show','leaving');$('game').classList.add('leaving');$('lobby').classList.add('screen-entering')}else{$('lobby').classList.add('screen-entering');$('game').classList.add('leaving');$('game').hidden=true;$('game').style.display='none'}setScreenMode('lobby');
+ $('leaveBtn').disabled=true;const landscapeExit=window.matchMedia("(orientation:landscape) and (min-width:640px) and (max-height:620px)").matches;$('lobby').style.display='';if(landscapeExit){$('game').hidden=false;$('game').style.display='block';$('game').classList.remove('leaving');$('game').classList.add('show');void $('game').offsetWidth;$('game').classList.add('leaving');$('lobby').classList.add('screen-entering')}else{$('lobby').classList.add('screen-entering');$('game').classList.add('leaving');$('game').hidden=true;$('game').style.display='none'}setScreenMode('lobby');
  $('createBtn').disabled=false;$('createBtn').removeAttribute('disabled');$('createBtn').style.pointerEvents='auto';
  const cleanup=(async()=>{if(oldRoom)await SB.leaveGameRoom(oldRoom)})().catch(e=>console.warn('Room cleanup:',e));
  $('joinBtn').disabled=false;$('joinBtn').textContent='Войти в игру';$('joinBox').classList.remove('show');$('joinBox').inert=true;$('joinBox').setAttribute('aria-hidden','true');
- setTimeout(()=>{if(landscapeExit){$('game').classList.remove('show','leaving');$('game').hidden=true;$('game').style.display='none'}else{$('game').classList.remove('show','leaving')}$('lobby').classList.remove('screen-entering');$('lobby').style.willChange='';$('game').style.willChange='';leaving=false;$('createBtn').disabled=false;$('createBtn').textContent='Создать игру';$('leaveBtn').disabled=false},landscapeExit?1150:700);
+ setTimeout(()=>{if(landscapeExit){$('game').classList.remove('show','leaving');$('game').hidden=true;$('game').style.display='none'}else{$('game').classList.remove('show','leaving')}$('lobby').classList.remove('screen-entering');$('lobby').style.willChange='';$('game').style.willChange='';leaving=false;$('createBtn').disabled=false;$('createBtn').textContent='Создать игру';$('leaveBtn').disabled=false},landscapeExit?1500:700);
 };
 })();
 </script>
