@@ -916,7 +916,7 @@ $('leaveBtn').onclick=async()=>{
  $('createBtn').disabled=false;$('createBtn').removeAttribute('disabled');$('createBtn').style.pointerEvents='auto';
  const cleanup=(async()=>{if(oldRoom)await SB.leaveGameRoom(oldRoom)})().catch(e=>console.warn('Room cleanup:',e));
  $('joinBtn').disabled=false;$('joinBtn').textContent='Войти в игру';$('joinBox').classList.remove('show');$('joinBox').inert=true;$('joinBox').setAttribute('aria-hidden','true');
- setTimeout(()=>{if(landscapeExit){$('game').classList.remove('show','leaving');$('game').hidden=true;$('game').style.display='none';$('lobby').style.display='';void $('lobby').offsetWidth;$('lobby').classList.add('screen-entering');setTimeout(()=>$('lobby').classList.remove('screen-entering'),1450)}else{$('game').classList.remove('show','leaving');$('lobby').classList.remove('screen-entering')}$('lobby').style.willChange='';$('game').style.willChange='';leaving=false;$('createBtn').disabled=false;$('createBtn').textContent='Создать игру';$('leaveBtn').disabled=false},landscapeExit?1180:700);
+ setTimeout(()=>{if(landscapeExit){$('game').classList.remove('show','leaving');$('game').hidden=true;$('game').style.display='none';$('lobby').style.display='';void $('lobby').offsetWidth;$('lobby').classList.add('screen-entering');setTimeout(()=>$('lobby').classList.remove('screen-entering'),1500)}else{$('game').classList.remove('show','leaving');$('lobby').classList.remove('screen-entering')}$('lobby').style.willChange='';$('game').style.willChange='';leaving=false;$('createBtn').disabled=false;$('createBtn').textContent='Создать игру';$('leaveBtn').disabled=false},landscapeExit?1480:700);
 };
 })();
 </script>
