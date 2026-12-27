@@ -487,7 +487,7 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
  #game.show .waiting-exit{right:4px;top:4px}
  #game.show:not(.leaving){animation:kpLandscapeGameEnter .72s cubic-bezier(.22,1,.36,1) both}
  #lobby.screen-entering{animation:kpLandscapeLobbyEnter 1.15s cubic-bezier(.22,1,.36,1) both;will-change:opacity,transform,filter}
- #game.leaving{animation:kpLandscapeGameLeave 1.15s cubic-bezier(.22,1,.36,1) both;transition:none!important;pointer-events:none!important}
+ #game.leaving{position:fixed!important;left:calc(env(safe-area-inset-left) + 14px);right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 8px);bottom:calc(env(safe-area-inset-bottom) + 8px);width:auto!important;height:auto!important;max-height:none!important;margin:0!important;z-index:30!important;animation:kpLandscapeGameLeave 1.15s cubic-bezier(.22,1,.36,1) both;transition:none!important;pointer-events:none!important}
  #game.show .game-actions button{min-width:0;white-space:nowrap}
 }
 @keyframes kpLandscapeGameLeave{0%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}100%{opacity:0;transform:translate3d(18px,0,0) scale(.975);filter:blur(18px)}}
@@ -910,7 +910,7 @@ $('leaveBtn').onclick=async()=>{
  roomUnsub=null;presenceUnsub=null;if(oldUnsub)oldUnsub();if(oldPresence)oldPresence();if(gameChatUnsub)gameChatUnsub();gameChatUnsub=null;if(gameChatLiveUnsub)gameChatLiveUnsub();gameChatLiveUnsub=null;if(roomLiveUnsub)roomLiveUnsub();roomLiveUnsub=null;gameChatPeer=null;gameChatRoom=null;gamePeerUid=null;gameSelfUid=null;
  roomRef=null;connected=false;host=false;room='';board=Array(9).fill('');turn='X';renderedMarks=Array(9).fill(null);renderedWin='';
  if(winOverlay){winOverlay.remove();winOverlay=null}
- $('leaveBtn').disabled=true;const landscapeExit=window.matchMedia("(orientation:landscape) and (min-width:640px) and (max-height:620px)").matches;$('lobby').style.display='';if(landscapeExit){$('lobby').classList.remove('screen-entering');$('game').hidden=false;$('game').style.display='block';$('game').classList.remove('leaving');$('game').classList.add('show','leaving');$('lobby').classList.add('screen-entering')}else{$('lobby').classList.add('screen-entering');$('game').classList.add('leaving');$('game').hidden=true;$('game').style.display='none'}setScreenMode('lobby');
+ $('leaveBtn').disabled=true;const landscapeExit=window.matchMedia("(orientation:landscape) and (min-width:640px) and (max-height:620px)").matches;$('lobby').style.display='';if(landscapeExit){$('lobby').classList.remove('screen-entering');$('game').hidden=false;$('game').style.display='block';$('game').classList.remove('show','leaving');$('game').classList.add('leaving');$('lobby').classList.add('screen-entering')}else{$('lobby').classList.add('screen-entering');$('game').classList.add('leaving');$('game').hidden=true;$('game').style.display='none'}setScreenMode('lobby');
  $('createBtn').disabled=false;$('createBtn').removeAttribute('disabled');$('createBtn').style.pointerEvents='auto';
  const cleanup=(async()=>{if(oldRoom)await SB.leaveGameRoom(oldRoom)})().catch(e=>console.warn('Room cleanup:',e));
  $('joinBtn').disabled=false;$('joinBtn').textContent='Войти в игру';$('joinBox').classList.remove('show');$('joinBox').inert=true;$('joinBox').setAttribute('aria-hidden','true');
