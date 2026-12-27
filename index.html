@@ -1074,7 +1074,7 @@ const leave=(el,copy,rect,tops)=>{const game=el.id==='game';if(!game){reset();wa
  const o={duration:900,easing:'cubic-bezier(.55,0,.2,1)',fill:'forwards'},part=game?copy:copy.firstElementChild;
  part?.animate([{translate:'0 0',scale:'1',filter:'blur(0px)'},{translate:`0 ${game?80:120}px`,scale:'.86',filter:'blur(30px)'}],o);
  copy.animate([{opacity:1},{opacity:0}],o).onfinish=()=>copy.remove()};
-doc.addEventListener('click',()=>['.error-backdrop'].forEach(q=>$(q+':not(.kp-ghost)').forEach(el=>{
+doc.addEventListener('click',()=>['.error-backdrop'].forEach(q=>$$(q+':not(.kp-ghost)').forEach(el=>{
  const open=el.classList.contains('open');if(!shown(el)||(q==='.error-backdrop'&&!open))return;
  const copy=el.cloneNode(true),rect=el.getBoundingClientRect(),tops=[el,...$$('*',el)].map(n=>n.scrollTop);
  $$('video,audio,iframe',copy).forEach(n=>n.remove());
