@@ -515,9 +515,7 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
 </div>
 <div class="join" id="joinBox" inert aria-hidden="true"><input class="field" id="roomInput" placeholder="Введите код" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="paste-btn" id="pasteBtn" type="button">Вставить</button><button class="btn primary" id="joinBtn">Войти в игру</button></div>
 <p class="hint" id="lobbyHint">Для онлайн-игры, друзей и чатов войдите в аккаунт.</p>
-<script id="kp-landscape-settings-placement">
-(()=>{const settings=document.getElementById("settingsOpen"),actions=document.querySelector("#lobby .actions"),join=document.getElementById("showJoinBtn"),below=document.querySelector(".below-panel"),messages=document.getElementById("chatsOpen");if(!settings||!actions||!join||!below||!messages)return;const mq=window.matchMedia("(orientation:landscape) and (min-width:640px) and (max-height:620px)");const place=()=>{if(mq.matches){if(settings.parentElement!==actions)actions.insertBefore(settings,join)}else if(settings.parentElement!==below)below.appendChild(settings)};place();mq.addEventListener?.("change",place);window.addEventListener("resize",place,{passive:true});})();
-</script>
+
 </section>
 <section class="panel game" id="game" hidden>
 <div class="waiting-room" id="waitingRoom"><button class="waiting-exit" id="waitingExit" type="button">Выйти</button><div class="waiting-label">КОМНАТА ДЛЯ ИГРЫ</div><div class="waiting-code btn-shine" id="waitingCode" data-shine="——----">——----</div><button class="waiting-copy" id="waitingCopy">Скопировать</button><div class="waiting-message">Ожидаем захода второго игрока</div></div><div class="game-content" id="gameContent"><div class="game-top"><div class="room">КОМНАТА <strong class="btn-shine" id="roomCode" data-shine="———">———</strong></div><button class="copy" id="copyBtn">Скопировать код</button></div>
@@ -528,6 +526,9 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
 </section>
 <div class="below-panel"><button class="settings-text" id="chatsOpen" type="button">Сообщения</button><button class="settings-text" id="settingsOpen" type="button">Настройки</button></div>
 
+<script id="kp-landscape-settings-placement">
+(()=>{const settings=document.getElementById("settingsOpen"),actions=document.querySelector("#lobby .actions"),join=document.getElementById("showJoinBtn"),below=document.querySelector(".below-panel"),messages=document.getElementById("chatsOpen");if(!settings||!actions||!join||!below||!messages)return;const mq=window.matchMedia("(orientation:landscape) and (min-width:640px) and (max-height:620px)");const place=()=>{if(mq.matches){if(settings.parentElement!==actions)actions.insertBefore(settings,join)}else if(settings.parentElement!==below)below.appendChild(settings)};place();mq.addEventListener?.("change",place);window.addEventListener("resize",place,{passive:true});})();
+</script>
 </main>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <canvas id="sakuraCanvas" aria-hidden="true"></canvas>
