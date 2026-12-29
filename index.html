@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="image" href="https://cdn.imagetourls.com/uploads/tyImg/ursWuroy.jpg" fetchpriority="high">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -499,16 +499,16 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
 @media(prefers-reduced-motion:reduce){#game.show:not(.leaving),#game.leaving,#lobby.screen-entering,.app.kp-orientation-changing{animation:none!important}}
 </style>
 <style id="ios-startup-gap-final-fix">
-/* Keep the portrait lobby flush with the top edge; iOS safe-area inset was adding a transient blank band during launch. */
-@media (orientation:portrait){
-  .app{padding-top:0!important}
+/* Paint the iOS status-bar safe area with the app surface instead of exposing the system canvas. */
+html{background:#08090c!important}
+@supports (padding: env(safe-area-inset-top)){
+  #intro{top:calc(-1 * env(safe-area-inset-top))!important;height:calc(100% + env(safe-area-inset-top))!important}
 }
-/* The intro overlay is the only startup animation. Prevent old panel/hero entrance filters from surviving underneath it. */
+/* Keep the portrait lobby flush with the top edge without changing its entry animation. */
+@media (orientation:portrait){.app{padding-top:0!important}}
+/* Prevent secondary lobby effects from leaving a blurred shell beneath the intro. */
 .app>.hero,.app>#lobby,.app>.below-panel,
-.app>#lobby>.panel,.app>#lobby .hero{
-  animation:none!important;
-  filter:none!important;
-}
+.app>#lobby>.panel,.app>#lobby .hero{animation:none!important;filter:none!important}
 .app{transform:none!important;filter:none!important}
 </style>
 </head>
