@@ -229,9 +229,8 @@ body.theme-switching,body.theme-switching .app *{transition:none!important}
 #lobby.panel.screen-entering{animation:lobbyReturn .72s cubic-bezier(.22,1,.36,1) both!important;will-change:opacity,transform,filter}
 #lobby.panel.screen-entering * ,#lobby.panel.screen-entering *::before,#lobby.panel.screen-entering *::after{animation:none!important}
 
-/* Startup: animate the app shell once, not header/hero/panel independently. */
-@keyframes appStartupOnce{from{opacity:0;transform:scale(.992);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
-.app{transform-origin:top center;animation:appStartupOnce .72s cubic-bezier(.22,1,.36,1) both!important;will-change:opacity,transform,filter}
+/* Keep the app shell stationary; the dedicated #intro layer owns startup motion. */
+.app{animation:none!important;transform:none!important;filter:none!important;will-change:auto!important}
 .app>header,.app>.hero,.app>.panel,.app>.below-panel{animation:none!important}
 #lobby.panel:not(.screen-entering){animation:none!important}
 #game.show:not(.leaving){animation:gameArrival .54s cubic-bezier(.22,1,.36,1) both!important}
@@ -393,7 +392,7 @@ body.minecraft.mc-pink .soc-btn:active,body.minecraft.mc-pink .btn:active{box-sh
 @keyframes inUp{from{opacity:0;transform:translateY(34px) scale(.7);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes inPulse{50%{transform:scale(1.09)}}
 @keyframes inRing{0%{opacity:.7;transform:scale(.3)}100%{opacity:0;transform:scale(9)}}
-@keyframes inOut{from{clip-path:inset(0 0 0 0 round 0)}to{clip-path:inset(0 0 100% 0 round 0 0 50% 50%);filter:blur(10px);visibility:hidden}}
+@keyframes inOut{from{clip-path:inset(0 0 0 0 round 0)}to{clip-path:inset(0 0 100% 0 round 0 0 50% 50%);visibility:hidden}}
 #intro.sk{background:radial-gradient(circle at 50% 45%,#fff,#ffd6e2 75%);color:#d9557c}
 #intro.mc{background:radial-gradient(circle at 50% 45%,#2b4d35,#0f1c14 75%);color:#b5dc8c}
 #intro.mc.pink{background:radial-gradient(circle at 50% 45%,#fff0f4,#f1bfce 78%);color:#b94e70}
