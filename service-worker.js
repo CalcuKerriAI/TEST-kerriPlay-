@@ -1,5 +1,5 @@
-const CACHE_NAME="kerriplay-shell-v20261225-3";
-const APP_SCOPE="/KerriGame-/";
+const CACHE_NAME="kerriplay-shell-v20261230-startup-fix1";
+const APP_SCOPE="/TEST-kerriPlay-/";
 
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{await self.skipWaiting()})());
