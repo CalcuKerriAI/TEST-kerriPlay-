@@ -972,7 +972,7 @@ $('leaveBtn').onclick=async()=>{
 /* KerriPlay PWA updater: bypass HTTP cache, activate new worker and reload old clients once. */
 (function(){
  if(!("serviceWorker" in navigator))return;
- const workerUrl="./service-worker.js?v=20261225-viewport-chat-fix1";
+ const workerUrl="./service-worker.js?v=20261230-startup-fix1";
  let hadController=!!navigator.serviceWorker.controller;
  let reloading=false;
  navigator.serviceWorker.addEventListener("controllerchange",function(){
