@@ -933,8 +933,7 @@ $('leaveBtn').onclick=async()=>{
   const active=document.activeElement;
   const keyboardOpen=!!(vv&&/^(INPUT|TEXTAREA)$/.test(active?.tagName||"")&&vv.height<window.innerHeight-110);
   /* In standalone iOS, extend the page through the full device viewport; visualViewport is reserved for the open keyboard. */
-  const fullScreenHeight=Number(window.screen?.height)||0;
-  const height=keyboardOpen?(vv?.height||window.innerHeight):(standalone?Math.max(window.innerHeight,fullScreenHeight):window.innerHeight);
+  const height=keyboardOpen?(vv?.height||window.innerHeight):window.innerHeight;
   if(height>0)root.style.setProperty('--kerri-viewport-height',Math.round(height)+'px');
   root.style.setProperty('--kerri-viewport-offset-top',standalone?'0px':Math.round(vv?.offsetTop||0)+'px');
  };
