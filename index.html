@@ -498,6 +498,19 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
 .app.kp-orientation-changing{animation:kpOrientationSoftChange 1.6s cubic-bezier(.22,1,.36,1) both;transform-origin:center center;will-change:opacity,filter,transform}
 @media(prefers-reduced-motion:reduce){#game.show:not(.leaving),#game.leaving,#lobby.screen-entering,.app.kp-orientation-changing{animation:none!important}}
 </style>
+<style id="ios-startup-gap-final-fix">
+/* Keep the portrait lobby flush with the top edge; iOS safe-area inset was adding a transient blank band during launch. */
+@media (orientation:portrait){
+  .app{padding-top:0!important}
+}
+/* The intro overlay is the only startup animation. Prevent old panel/hero entrance filters from surviving underneath it. */
+.app>.hero,.app>#lobby,.app>.below-panel,
+.app>#lobby>.panel,.app>#lobby .hero{
+  animation:none!important;
+  filter:none!important;
+}
+.app{transform:none!important;filter:none!important}
+</style>
 </head>
 <body><div id="intro" aria-hidden="true"><b></b><svg viewBox="0 0 220 100"><path pathLength="1" style="--d:.1s" d="M20 20L80 80"/><path pathLength="1" style="--d:.3s" d="M80 20L20 80"/><path pathLength="1" style="--d:.5s;opacity:.35" d="M122 14L98 86"/><circle pathLength="1" style="--d:.65s" cx="170" cy="50" r="32"/></svg><div class="nm"><i style="--i:0">K</i><i style="--i:1">e</i><i style="--i:2">r</i><i style="--i:3">r</i><i style="--i:4">i</i><i style="--i:5">P</i><i style="--i:6">l</i><i style="--i:7">a</i><i style="--i:8">y</i></div></div><script>try{const g=k=>localStorage.getItem(k),n=g('kerri-snow')!=='1';document.getElementById('intro').className=n&&g('kerri-minecraft')==='1'?(g('kerri-minecraft-accent')==='pink'?'mc pink':'mc'):n&&g('kerri-sakura')==='1'?'sk':''}catch(e){}</script>
 <div id="installGate" role="main" aria-labelledby="installGateTitle"><div class="install-card"><div class="install-logo">KerriPlay</div><h1 id="installGateTitle">Установите приложение</h1><p>Полная версия KerriPlay доступна после добавления на экран «Домой».</p><div class="install-steps"><strong>Как установить на iPhone:</strong><br>1. Нажмите «Поделиться» в Safari.<br>2. Выберите «На экран Домой».<br>3. Нажмите «Добавить» и откройте KerriPlay с иконки.</div><div class="install-note">Откройте приложение с рабочего стола, чтобы играть и общаться.</div></div></div>
