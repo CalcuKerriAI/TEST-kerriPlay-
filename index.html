@@ -333,8 +333,8 @@ body.minecraft:not(.mc-pink){--room-shine-base:#fff;--room-shine-highlight:#a8e6
 </style>
 
 <style id="smooth-app-entry">
-@keyframes kerriSmoothStartup{from{opacity:0;transform:translate3d(0,0,0) scale(1)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-.app{animation:kerriSmoothStartup .48s cubic-bezier(.2,.8,.2,1) both!important;will-change:opacity,transform}
+/* Startup is owned only by #intro. Keep the app shell out of secondary startup effects. */
+.app{animation:none!important;will-change:auto!important;opacity:1!important;transform:none!important;filter:none!important}
 .app>header,.app>.hero,.app>.panel,.app>.below-panel,#lobby.panel:not(.screen-entering){animation:none!important}
 @keyframes lobbyReturn{0%{opacity:0;transform:translateY(10px) scale(.99);filter:none}100%{opacity:1;transform:translateY(0) scale(1);filter:none}}
 @keyframes gameArrival{0%{opacity:0;transform:translateY(10px) scale(.99);filter:none}100%{opacity:1;transform:translateY(0) scale(1);filter:none}}
@@ -1017,8 +1017,7 @@ if(calm)return;
 const soft='cubic-bezier(.22,1,.36,1)';
 const rise=(el,delay=0,blur=26,ms=1100)=>el.animate([{opacity:0,filter:`blur(${blur}px)`,scale:'.92',translate:'0 32px'},{opacity:1,filter:'blur(0px)',scale:'1',translate:'0 0'}],{duration:ms,delay,easing:soft,fill:'backwards'});
 const cascade=(list,delay=0,step=90,blur)=>list.forEach((el,i)=>rise(el,delay+i*step,blur));
-cascade($$('.hero-logo,.hero .eyebrow,.hero p,#lobby,.below-panel'),3300,160);
-cascade($$('#lobby .actions>*'),3700,140);
+/* Do not replay a second blurred entrance behind the dedicated #intro animation. */
 $$('.logo-x,.logo-o').forEach((el,i)=>el.animate({translate:['0 0','0 -9px','0 0'],rotate:['0deg',i?'-9deg':'9deg','0deg']},{duration:4200,delay:4600+i*700,iterations:Infinity,easing:'ease-in-out'}));
 for(let i=0;i<3;i++){const o=doc.createElement('div');o.style.cssText=`position:fixed;left:${[-15,55,10][i]}vw;top:${[5,35,68][i]}vh;width:60vw;height:60vw;max-width:360px;max-height:360px;border-radius:50%;background:radial-gradient(circle,var(--kp-acc),transparent 68%);opacity:.14;pointer-events:none;z-index:0`;doc.body.appendChild(o);o.animate({translate:['0 0',`${[30,-35,25][i]}vw ${[18,-10,-22][i]}vh`,'0 0'],scale:[1,1.35,1]},{duration:14000+i*4000,iterations:Infinity,easing:'ease-in-out'})}
 const spark=(x,y,css,frames,ms)=>{const d=doc.createElement('div');d.style.cssText=`position:fixed;left:${x}px;top:${y}px;border-radius:50%;pointer-events:none;z-index:99997;`+css;doc.body.appendChild(d);d.animate(frames,{duration:ms,easing:soft,fill:'both'}).onfinish=()=>d.remove()};
