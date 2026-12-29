@@ -230,8 +230,8 @@ body.theme-switching,body.theme-switching .app *{transition:none!important}
 #lobby.panel.screen-entering * ,#lobby.panel.screen-entering *::before,#lobby.panel.screen-entering *::after{animation:none!important}
 
 /* Startup: animate the app shell once, not header/hero/panel independently. */
-@keyframes appStartupOnce{from{opacity:0;transform:translateY(10px) scale(.992);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-.app{animation:appStartupOnce .72s cubic-bezier(.22,1,.36,1) both!important;will-change:opacity,transform,filter}
+@keyframes appStartupOnce{from{opacity:0;transform:scale(.992);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+.app{transform-origin:top center;animation:appStartupOnce .72s cubic-bezier(.22,1,.36,1) both!important;will-change:opacity,transform,filter}
 .app>header,.app>.hero,.app>.panel,.app>.below-panel{animation:none!important}
 #lobby.panel:not(.screen-entering){animation:none!important}
 #game.show:not(.leaving){animation:gameArrival .54s cubic-bezier(.22,1,.36,1) both!important}
