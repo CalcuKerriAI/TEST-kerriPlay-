@@ -499,11 +499,11 @@ body:not(#_) .social-overlay:not(.open) .social-sheet{transition:opacity .6s eas
 @media(prefers-reduced-motion:reduce){#game.show:not(.leaving),#game.leaving,#lobby.screen-entering,.app.kp-orientation-changing{animation:none!important}}
 </style>
 <style id="ios-startup-gap-final-fix">
-/* Paint the iOS status-bar safe area with the app surface instead of exposing the system canvas. */
-html{background:#08090c!important}
-@supports (padding: env(safe-area-inset-top)){
-  #intro{top:calc(-1 * env(safe-area-inset-top))!important;height:calc(100% + env(safe-area-inset-top))!important}
-}
+/* Use the browser's live CSS viewport instead of the JS-cached innerHeight,
+   which can be temporarily shorter while iOS is opening the Home Screen app. */
+html,body{height:100dvh!important;min-height:100dvh!important}
+.app{min-height:100dvh!important}
+#intro{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100svh!important}
 /* Keep the portrait lobby flush with the top edge without changing its entry animation. */
 @media (orientation:portrait){.app{padding-top:0!important}}
 /* Prevent secondary lobby effects from leaving a blurred shell beneath the intro. */
