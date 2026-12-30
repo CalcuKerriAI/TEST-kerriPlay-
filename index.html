@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KerriGames V1.0 — Крестики-нолики</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --surface-color: #121212;
+            --surface-hover: #1e1e1e;
+            --border-color: #2a2a2a;
+            --text-color: #ffffff;
+            --text-muted: #9a9a9a;
+            --accent-color: #ffffff;
+            --x-color: #ffffff;
+            --o-color: #d4d4d4;
+            --win-glow: rgba(255, 255, 255, 0.25);
+            --transition-slow: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            --transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Верхняя панель */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-color);
+        }
+
+        .account-btn {
+            background: var(--surface-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background var(--transition-med), border-color var(--transition-med), transform var(--transition-med);
+        }
+
+        .account-btn:hover {
+            background: var(--surface-hover);
+            border-color: #555;
+            transform: translateY(-2px);
+        }
+
+        .account-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Главное окно (большое, но не огромное) */
+        .app-container {
+            width: 100%;
+            max-width: 520px;
+            min-height: 540px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+            transition: transform var(--transition-slow), opacity var(--transition-slow);
+        }
+
+        /* Экраны с плавным переходом */
+        .screen {
+            position: absolute;
+            inset: 0;
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.94) translateY(14px);
+            transition: opacity var(--transition-slow), transform var(--transition-slow), visibility var(--transition-slow);
+            pointer-events: none;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Экран меню */
+        .menu-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .menu-subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 42px;
+            text-align: center;
+        }
+
+        .primary-btn {
+            background: var(--text-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 18px 48px;
+            border-radius: 40px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12);
+            transition: transform var(--transition-med), box-shadow var(--transition-med), background var(--transition-med);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 16px 36px rgba(255, 255, 255, 0.22);
+        }
+
+        .primary-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Игровой экран */
+        .status-text {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 28px;
+            min-height: 32px;
+            text-align: center;
+            transition: opacity var(--transition-med), transform var(--transition-med);
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 1 / 1;
+            margin-bottom: 32px;
+        }
+
+        .cell {
+            background: #1a1a1a;
+            border: 1px solid #2e2e2e;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: background var(--transition-med), border-color var(--transition-med), transform var(--transition-med), box-shadow var(--transition-slow);
+        }
+
+        .cell:hover:not(.taken) {
+            background: #242424;
+            border-color: #555;
+            transform: scale(1.03);
+        }
+
+        .cell.taken {
+            cursor: default;
+        }
+
+        .cell.win {
+            background: #2b2b2b;
+            border-color: #ffffff;
+            box-shadow: 0 0 28px var(--win-glow);
+            transform: scale(1.05);
+        }
+
+        .cell.dim {
+            opacity: 0.4;
+        }
+
+        /* Плавная отрисовка SVG крестика и нолика */
+        .cell svg {
+            width: 56%;
+            height: 56%;
+            overflow: visible;
+        }
+
+        .symbol-path {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .x-line {
+            stroke: var(--x-color);
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: drawStroke 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .x-line-2 {
+            animation-delay: 0.14s;
+        }
+
+        .o-circle {
+            stroke: var(--o-color);
+            stroke-dasharray: 240;
+            stroke-dashoffset: 240;
+            animation: drawStroke 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes drawStroke {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .game-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid #3a3a3a;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background var(--transition-med), border-color var(--transition-med), transform var(--transition-med);
+        }
+
+        .secondary-btn:hover {
+            background: #1f1f1f;
+            border-color: #777;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Модальное окно аккаунта */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-slow), visibility var(--transition-slow);
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 26px;
+            width: 90%;
+            max-width: 400px;
+            padding: 32px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            transition: transform var(--transition-slow), opacity var(--transition-slow);
+        }
+
+        .modal-overlay.open .modal-card {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .close-btn {
+            background: #1e1e1e;
+            color: var(--text-color);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background var(--transition-med), transform var(--transition-med);
+        }
+
+        .close-btn:hover {
+            background: #333;
+            transform: rotate(90deg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: #1a1a1a;
+            border: 1px solid #292929;
+            border-radius: 16px;
+            padding: 16px 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .reset-stats-btn {
+            width: 100%;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid #2f2f2f;
+            padding: 12px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color var(--transition-med), border-color var(--transition-med), background var(--transition-med);
+        }
+
+        .reset-stats-btn:hover {
+            color: #fff;
+            border-color: #666;
+            background: #1d1d1d;
+        }
+
+        @media (max-width: 560px) {
+            header {
+                padding: 18px 20px;
+            }
+            .logo {
+                font-size: 1.25rem;
+            }
+            .app-container {
+                width: 92%;
+                min-height: 490px;
+                padding: 28px 20px;
+            }
+            .screen {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">KerriGames V1.0</div>
+        <button class="account-btn" id="openAccountBtn">
+            <span>Аккаунт</span>
+        </button>
+    </header>
+
+    <main class="app-container">
+        <!-- Главное меню без статов -->
+        <section class="screen active" id="menuScreen">
+            <h1 class="menu-title">Крестики-Нолики</h1>
+            <p class="menu-subtitle">Классическая игра против бота</p>
+            <button class="primary-btn" id="startGameBtn">Начать игру</button>
+        </section>
+
+        <!-- Игровое поле -->
+        <section class="screen" id="gameScreen">
+            <div class="status-text" id="statusText">Ваш ход (X)</div>
+            <div class="board" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            <div class="game-actions">
+                <button class="secondary-btn" id="restartBtn">Заново</button>
+                <button class="secondary-btn" id="backMenuBtn">В меню</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Вкладка Аккаунт (статистика здесь) -->
+    <div class="modal-overlay" id="accountModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">Аккаунт</div>
+                <button class="close-btn" id="closeAccountBtn">&times;</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="statWins">0</div>
+                    <div class="stat-label">Победы</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statDraws">0</div>
+                    <div class="stat-label">Ничьи</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statLosses">0</div>
+                    <div class="stat-label">Поражения</div>
+                </div>
+            </div>
+            <button class="reset-stats-btn" id="resetStatsBtn">Сбросить статистику</button>
+        </div>
+    </div>
+
+    <script>
+        const menuScreen = document.getElementById('menuScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const backMenuBtn = document.getElementById('backMenuBtn');
+        const statusText = document.getElementById('statusText');
+        const cells = Array.from(document.querySelectorAll('.cell'));
+
+        const accountModal = document.getElementById('accountModal');
+        const openAccountBtn = document.getElementById('openAccountBtn');
+        const closeAccountBtn = document.getElementById('closeAccountBtn');
+        const resetStatsBtn = document.getElementById('resetStatsBtn');
+        const statWins = document.getElementById('statWins');
+        const statDraws = document.getElementById('statDraws');
+        const statLosses = document.getElementById('statLosses');
+
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let isPlayerTurn = true;
+        let gameActive = false;
+
+        const winConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        // Загрузка и сохранение статистики в localStorage
+        let stats = JSON.parse(localStorage.getItem('kerriGamesStats')) || {
+            wins: 0,
+            draws: 0,
+            losses: 0
+        };
+
+        function updateStatsUI() {
+            statWins.textContent = stats.wins;
+            statDraws.textContent = stats.draws;
+            statLosses.textContent = stats.losses;
+        }
+
+        function saveStats() {
+            localStorage.setItem('kerriGamesStats', JSON.stringify(stats));
+            updateStatsUI();
+        }
+
+        updateStatsUI();
+
+        // Навигация
+        startGameBtn.addEventListener('click', () => {
+            menuScreen.classList.remove('active');
+            setTimeout(() => {
+                resetBoard();
+                gameScreen.classList.add('active');
+            }, 180);
+        });
+
+        backMenuBtn.addEventListener('click', () => {
+            gameScreen.classList.remove('active');
+            setTimeout(() => {
+                menuScreen.classList.add('active');
+            }, 180);
+        });
+
+        restartBtn.addEventListener('click', () => {
+            resetBoard();
+        });
+
+        // Модалка аккаунта
+        openAccountBtn.addEventListener('click', () => {
+            updateStatsUI();
+            accountModal.classList.add('open');
+        });
+
+        closeAccountBtn.addEventListener('click', () => {
+            accountModal.classList.remove('open');
+        });
+
+        accountModal.addEventListener('click', (e) => {
+            if (e.target === accountModal) {
+                accountModal.classList.remove('open');
+            }
+        });
+
+        resetStatsBtn.addEventListener('click', () => {
+            stats = { wins: 0, draws: 0, losses: 0 };
+            saveStats();
+        });
+
+        // SVG иконки для плавной отрисовки
+        function getXSVG() {
+            return `<svg viewBox="0 0 100 100">
+                <line class="symbol-path x-line" x1="20" y1="20" x2="80" y2="80" />
+                <line class="symbol-path x-line x-line-2" x1="80" y1="20" x2="20" y2="80" />
+            </svg>`;
+        }
+
+        function getOSVG() {
+            return `<svg viewBox="0 0 100 100">
+                <circle class="symbol-path o-circle" cx="50" cy="50" r="32" />
+            </svg>`;
+        }
+
+        function setStatus(text) {
+            statusText.style.opacity = '0';
+            statusText.style.transform = 'translateY(-4px)';
+            setTimeout(() => {
+                statusText.textContent = text;
+                statusText.style.opacity = '1';
+                statusText.style.transform = 'translateY(0)';
+            }, 180);
+        }
+
+        function resetBoard() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            isPlayerTurn = true;
+            gameActive = true;
+            setStatus('Ваш ход (X)');
+            cells.forEach(cell => {
+                cell.innerHTML = '';
+                cell.classList.remove('taken', 'win', 'dim');
+            });
+        }
+
+        cells.forEach(cell => {
+            cell.addEventListener('click', () => {
+                const index = parseInt(cell.dataset.index);
+                if (!gameActive || !isPlayerTurn || board[index] !== '') return;
+
+                makeMove(index, 'X');
+                if (checkGameEnd()) return;
+
+                isPlayerTurn = false;
+                setStatus('Ход бота...');
+                setTimeout(botMove, 650);
+            });
+        });
+
+        function makeMove(index, player) {
+            board[index] = player;
+            const cell = cells[index];
+            cell.classList.add('taken');
+            cell.innerHTML = player === 'X' ? getXSVG() : getOSVG();
+        }
+
+        function getWinnerInfo(currentBoard) {
+            for (const condition of winConditions) {
+                const [a, b, c] = condition;
+                if (currentBoard[a] && currentBoard[a] === currentBoard[b] && currentBoard[a] === currentBoard[c]) {
+                    return { winner: currentBoard[a], line: condition };
+                }
+            }
+            if (!currentBoard.includes('')) {
+                return { winner: 'draw', line: null };
+            }
+            return null;
+        }
+
+        function checkGameEnd() {
+            const result = getWinnerInfo(board);
+            if (!result) return false;
+
+            gameActive = false;
+            if (result.winner === 'X') {
+                setStatus('Вы победили!');
+                highlightWin(result.line);
+                stats.wins++;
+                saveStats();
+            } else if (result.winner === 'O') {
+                setStatus('Бот победил');
+                highlightWin(result.line);
+                stats.losses++;
+                saveStats();
+            } else {
+                setStatus('Ничья!');
+                cells.forEach(c => c.classList.add('dim'));
+                stats.draws++;
+                saveStats();
+            }
+            return true;
+        }
+
+        function highlightWin(line) {
+            cells.forEach((cell, idx) => {
+                if (line.includes(idx)) {
+                    cell.classList.add('win');
+                } else {
+                    cell.classList.add('dim');
+                }
+            });
+        }
+
+        // Умный бот (иногда даёт шанс, чтобы было интересно, но чаще играет оптимально)
+        function botMove() {
+            if (!gameActive) return;
+
+            const emptyIndices = board
+                .map((val, idx) => (val === '' ? idx : null))
+                .filter(val => val !== null);
+
+            if (emptyIndices.length === 0) return;
+
+            // 1. Попытка выиграть
+            for (const idx of emptyIndices) {
+                const copy = [...board];
+                copy[idx] = 'O';
+                if (getWinnerInfo(copy)?.winner === 'O') {
+                    makeMove(idx, 'O');
+                    if (!checkGameEnd()) {
+                        isPlayerTurn = true;
+                        setStatus('Ваш ход (X)');
+                    }
+                    return;
+                }
+            }
+
+            // 2. Попытка заблокировать игрока
+            for (const idx of emptyIndices) {
+                const copy = [...board];
+                copy[idx] = 'X';
+                if (getWinnerInfo(copy)?.winner === 'X') {
+                    makeMove(idx, 'O');
+                    if (!checkGameEnd()) {
+                        isPlayerTurn = true;
+                        setStatus('Ваш ход (X)');
+                    }
+                    return;
+                }
+            }
+
+            // 3. Центр, если свободен
+            if (board[4] === '') {
+                makeMove(4, 'O');
+            } else {
+                // 4. Случайная свободная клетка (приоритет углам)
+                const corners = [0, 2, 6, 8].filter(i => board[i] === '');
+                const pool = corners.length > 0 ? corners : emptyIndices;
+                const chosen = pool[Math.floor(Math.random() * pool.length)];
+                makeMove(chosen, 'O');
+            }
+
+            if (!checkGameEnd()) {
+                isPlayerTurn = true;
+                setStatus('Ваш ход (X)');
+            }
+        }
+    </script>
+</body>
+</html>
